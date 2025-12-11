@@ -1,0 +1,26 @@
+
+State Machine - |sistema_vinhovasf_top|mef4_controle_qualidade:mef4|estado_atual
+Name estado_atual.FINALIZANDO estado_atual.VERIFICANDO_CQ estado_atual.MOVENDO_PARA_CQ estado_atual.IDLE 
+estado_atual.IDLE 0 0 0 0 
+estado_atual.MOVENDO_PARA_CQ 0 0 1 1 
+estado_atual.VERIFICANDO_CQ 0 1 0 1 
+estado_atual.FINALIZANDO 1 0 0 1 
+
+State Machine - |sistema_vinhovasf_top|mef3_vedacao:mef3|estado_atual
+Name estado_atual.IDLE estado_atual.COMPLETO estado_atual.VEDANDO 
+estado_atual.IDLE 0 0 0 
+estado_atual.VEDANDO 1 0 1 
+estado_atual.COMPLETO 1 1 0 
+
+State Machine - |sistema_vinhovasf_top|mef2_enchimento:mef2|estado_atual
+Name estado_atual.IDLE estado_atual.COMPLETO estado_atual.ENCHENDO 
+estado_atual.IDLE 0 0 0 
+estado_atual.ENCHENDO 1 0 1 
+estado_atual.COMPLETO 1 1 0 
+
+State Machine - |sistema_vinhovasf_top|mef1_coordenadora:mef1|estado_atual
+Name estado_atual.CONTROLE_QUALIDADE estado_atual.PROCESSANDO_GARRAFA estado_atual.AGUARDANDO_GARRAFA estado_atual.IDLE 
+estado_atual.IDLE 0 0 0 0 
+estado_atual.AGUARDANDO_GARRAFA 0 0 1 1 
+estado_atual.PROCESSANDO_GARRAFA 0 1 0 1 
+estado_atual.CONTROLE_QUALIDADE 1 0 0 1 

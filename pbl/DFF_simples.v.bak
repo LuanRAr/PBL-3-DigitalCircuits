@@ -1,0 +1,4 @@
+module DFF_simples (output reg Q, input D, input clk);
+    always @(posedge clk)
+        Q <= D;
+endmodule

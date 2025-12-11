@@ -1,0 +1,716 @@
+|sistema_vinhovasf_top
+CLOCK_50 => CLOCK_50.IN1
+reset => reset.IN1
+entrada => _.IN1
+sensor_garrafa => sensor_garrafa.IN1
+adicionar_rolha => _.IN1
+sensor_nivel => sensor_nivel.IN1
+sensor_cq => sensor_cq.IN1
+LED_Pulse <= LED_Pulse.DB_MAX_OUTPUT_PORT_TYPE
+LED_Div <= slow_clk.DB_MAX_OUTPUT_PORT_TYPE
+iniciar_vedacao_debug <= tem_rolhas.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[0] <= led_aprovado.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[1] <= tem_rolhas.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[2] <= Equal3.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[3] <= Equal2.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[4] <= Equal1.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[5] <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[6] <= iniciar_cq.DB_MAX_OUTPUT_PORT_TYPE
+LEDR[7] <= mef3_vedacao:mef3.vedacao_led
+LEDR[8] <= mef2_enchimento:mef2.valvula_enchimento
+LEDR[9] <= LEDR.DB_MAX_OUTPUT_PORT_TYPE
+segments_dispensador_unidade[0] <= rolhasBcd:rolhas_disp_conv.segments_unidade
+segments_dispensador_unidade[1] <= rolhasBcd:rolhas_disp_conv.segments_unidade
+segments_dispensador_unidade[2] <= rolhasBcd:rolhas_disp_conv.segments_unidade
+segments_dispensador_unidade[3] <= rolhasBcd:rolhas_disp_conv.segments_unidade
+segments_dispensador_unidade[4] <= rolhasBcd:rolhas_disp_conv.segments_unidade
+segments_dispensador_unidade[5] <= rolhasBcd:rolhas_disp_conv.segments_unidade
+segments_dispensador_unidade[6] <= rolhasBcd:rolhas_disp_conv.segments_unidade
+segments_dispensador_dezena[0] <= rolhasBcd:rolhas_disp_conv.segments_dezena
+segments_dispensador_dezena[1] <= rolhasBcd:rolhas_disp_conv.segments_dezena
+segments_dispensador_dezena[2] <= rolhasBcd:rolhas_disp_conv.segments_dezena
+segments_dispensador_dezena[3] <= rolhasBcd:rolhas_disp_conv.segments_dezena
+segments_dispensador_dezena[4] <= rolhasBcd:rolhas_disp_conv.segments_dezena
+segments_dispensador_dezena[5] <= rolhasBcd:rolhas_disp_conv.segments_dezena
+segments_dispensador_dezena[6] <= rolhasBcd:rolhas_disp_conv.segments_dezena
+segments_duzias_unidade[0] <= decoder:decoderDuzias.segments
+segments_duzias_unidade[1] <= decoder:decoderDuzias.segments
+segments_duzias_unidade[2] <= decoder:decoderDuzias.segments
+segments_duzias_unidade[3] <= decoder:decoderDuzias.segments
+segments_duzias_unidade[4] <= decoder:decoderDuzias.segments
+segments_duzias_unidade[5] <= decoder:decoderDuzias.segments
+segments_duzias_unidade[6] <= decoder:decoderDuzias.segments
+
+
+|sistema_vinhovasf_top|DivisorFreq:div
+clk => clk.IN1
+reset => reset.IN26
+slow_clk <= Q[19].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff0
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff1
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff2
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff3
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff4
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff5
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff6
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff7
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff8
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff9
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff10
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff11
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff12
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff13
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff14
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff15
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff16
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff17
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff18
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff19
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff20
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff21
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff22
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff23
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff24
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff25
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|level_to_pulse_mealy:mef
+clk => clk.IN1
+reset => ~NO_FANOUT~
+entrada => d.IN1
+pulso <= pulso.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sistema_vinhovasf_top|level_to_pulse_mealy:mef|DFF_simples:comb_6
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+
+
+|sistema_vinhovasf_top|registrador_rolhas:reg_rolhas
+clk => contador_dispensador[0]~reg0.CLK
+clk => contador_dispensador[1]~reg0.CLK
+clk => contador_dispensador[2]~reg0.CLK
+clk => contador_dispensador[3]~reg0.CLK
+clk => contador_dispensador[4]~reg0.CLK
+clk => contador_dispensador[5]~reg0.CLK
+clk => contador_dispensador[6]~reg0.CLK
+clk => contador_armazem[0]~reg0.CLK
+clk => contador_armazem[1]~reg0.CLK
+clk => contador_armazem[2]~reg0.CLK
+clk => contador_armazem[3]~reg0.CLK
+clk => contador_armazem[4]~reg0.CLK
+clk => contador_armazem[5]~reg0.CLK
+clk => contador_armazem[6]~reg0.CLK
+clk => cons_s2.CLK
+clk => cons_s1.CLK
+clk => sw7_s2.CLK
+clk => sw7_s1.CLK
+reset => contador_dispensador[0]~reg0.PRESET
+reset => contador_dispensador[1]~reg0.PRESET
+reset => contador_dispensador[2]~reg0.PRESET
+reset => contador_dispensador[3]~reg0.PRESET
+reset => contador_dispensador[4]~reg0.ACLR
+reset => contador_dispensador[5]~reg0.ACLR
+reset => contador_dispensador[6]~reg0.ACLR
+reset => contador_armazem[0]~reg0.PRESET
+reset => contador_armazem[1]~reg0.PRESET
+reset => contador_armazem[2]~reg0.PRESET
+reset => contador_armazem[3]~reg0.PRESET
+reset => contador_armazem[4]~reg0.PRESET
+reset => contador_armazem[5]~reg0.ACLR
+reset => contador_armazem[6]~reg0.ACLR
+reset => cons_s2.ACLR
+reset => cons_s1.ACLR
+reset => sw7_s2.ACLR
+reset => sw7_s1.ACLR
+consumir_rolha => cons_s1.DATAIN
+sw7_add_rolha => sw7_s1.DATAIN
+contador_armazem[0] <= contador_armazem[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_armazem[1] <= contador_armazem[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_armazem[2] <= contador_armazem[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_armazem[3] <= contador_armazem[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_armazem[4] <= contador_armazem[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_armazem[5] <= contador_armazem[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_armazem[6] <= contador_armazem[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_dispensador[0] <= contador_dispensador[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_dispensador[1] <= contador_dispensador[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_dispensador[2] <= contador_dispensador[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_dispensador[3] <= contador_dispensador[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_dispensador[4] <= contador_dispensador[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_dispensador[5] <= contador_dispensador[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+contador_dispensador[6] <= contador_dispensador[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+tem_rolhas <= LessThan1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sistema_vinhovasf_top|rolhasBcd:rolhas_disp_conv
+B[0] => bcd_unidade[0].IN1
+B[1] => WideAnd0.IN0
+B[1] => WideAnd3.IN0
+B[1] => WideAnd4.IN0
+B[1] => WideAnd6.IN0
+B[1] => WideAnd10.IN0
+B[1] => WideAnd12.IN0
+B[1] => WideAnd15.IN0
+B[1] => WideAnd1.IN0
+B[1] => WideAnd2.IN0
+B[1] => WideAnd7.IN0
+B[1] => WideAnd9.IN0
+B[1] => WideAnd11.IN0
+B[2] => WideAnd1.IN1
+B[2] => WideAnd3.IN1
+B[2] => WideAnd5.IN0
+B[2] => WideAnd6.IN1
+B[2] => WideAnd11.IN1
+B[2] => WideAnd13.IN0
+B[2] => WideAnd15.IN1
+B[2] => t51.IN0
+B[2] => WideAnd2.IN1
+B[2] => WideAnd4.IN1
+B[2] => WideAnd7.IN1
+B[2] => WideAnd8.IN0
+B[2] => WideAnd9.IN1
+B[2] => WideAnd10.IN1
+B[2] => WideAnd14.IN0
+B[3] => WideAnd1.IN2
+B[3] => WideAnd4.IN2
+B[3] => WideAnd8.IN1
+B[3] => WideAnd9.IN2
+B[3] => WideAnd11.IN2
+B[3] => WideAnd12.IN1
+B[3] => WideAnd13.IN1
+B[3] => WideAnd15.IN2
+B[3] => t52.IN0
+B[3] => WideAnd0.IN1
+B[3] => WideAnd2.IN2
+B[3] => WideAnd3.IN2
+B[3] => WideAnd5.IN1
+B[3] => WideAnd10.IN2
+B[3] => WideAnd14.IN1
+B[4] => WideAnd2.IN3
+B[4] => WideAnd4.IN3
+B[4] => WideAnd7.IN2
+B[4] => WideAnd8.IN2
+B[4] => WideAnd10.IN3
+B[4] => WideAnd11.IN3
+B[4] => WideAnd14.IN2
+B[4] => t51.IN1
+B[4] => t52.IN1
+B[4] => WideAnd0.IN2
+B[4] => WideAnd1.IN3
+B[4] => WideAnd5.IN2
+B[4] => WideAnd6.IN2
+B[4] => WideAnd9.IN3
+B[4] => WideAnd12.IN2
+B[4] => WideAnd13.IN2
+segments_unidade[0] <= decoder:dec_uni.segments
+segments_unidade[1] <= decoder:dec_uni.segments
+segments_unidade[2] <= decoder:dec_uni.segments
+segments_unidade[3] <= decoder:dec_uni.segments
+segments_unidade[4] <= decoder:dec_uni.segments
+segments_unidade[5] <= decoder:dec_uni.segments
+segments_unidade[6] <= decoder:dec_uni.segments
+segments_dezena[0] <= decoder:dec_dz.segments
+segments_dezena[1] <= decoder:dec_dz.segments
+segments_dezena[2] <= decoder:dec_dz.segments
+segments_dezena[3] <= decoder:dec_dz.segments
+segments_dezena[4] <= decoder:dec_dz.segments
+segments_dezena[5] <= decoder:dec_dz.segments
+segments_dezena[6] <= decoder:dec_dz.segments
+
+
+|sistema_vinhovasf_top|rolhasBcd:rolhas_disp_conv|decoder:dec_uni
+S[0] => WideAnd0.IN0
+S[0] => WideAnd2.IN0
+S[0] => WideAnd5.IN0
+S[0] => WideAnd7.IN0
+S[0] => E_term1.IN0
+S[0] => WideAnd9.IN0
+S[0] => WideAnd10.IN0
+S[0] => WideAnd12.IN0
+S[0] => WideAnd14.IN0
+S[0] => WideAnd1.IN0
+S[0] => WideAnd3.IN0
+S[0] => WideAnd4.IN0
+S[0] => WideAnd6.IN0
+S[1] => WideAnd3.IN1
+S[1] => WideAnd4.IN1
+S[1] => WideAnd7.IN1
+S[1] => WideAnd11.IN0
+S[1] => WideAnd12.IN1
+S[1] => WideAnd14.IN1
+S[1] => WideAnd0.IN1
+S[1] => WideAnd1.IN1
+S[1] => WideAnd2.IN1
+S[1] => WideAnd5.IN1
+S[1] => WideAnd6.IN1
+S[1] => WideAnd8.IN0
+S[1] => WideAnd9.IN1
+S[1] => WideAnd13.IN0
+S[2] => WideAnd1.IN2
+S[2] => WideAnd2.IN2
+S[2] => WideAnd3.IN2
+S[2] => WideAnd6.IN2
+S[2] => WideAnd7.IN2
+S[2] => WideAnd8.IN1
+S[2] => WideAnd14.IN2
+S[2] => WideAnd0.IN2
+S[2] => WideAnd4.IN2
+S[2] => WideAnd5.IN2
+S[2] => WideAnd9.IN2
+S[2] => WideAnd10.IN1
+S[2] => WideAnd11.IN1
+S[2] => WideAnd13.IN1
+S[3] => WideAnd0.IN3
+S[3] => WideAnd1.IN3
+S[3] => WideAnd2.IN3
+S[3] => WideAnd3.IN3
+S[3] => WideAnd4.IN3
+S[3] => WideAnd6.IN3
+S[3] => WideAnd7.IN3
+S[3] => E_term1.IN1
+S[3] => WideAnd8.IN2
+S[3] => WideAnd10.IN2
+S[3] => WideAnd11.IN2
+S[3] => WideAnd12.IN2
+S[3] => WideAnd13.IN2
+S[3] => WideAnd14.IN3
+segments[0] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segments[1] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segments[2] <= WideAnd4.DB_MAX_OUTPUT_PORT_TYPE
+segments[3] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+segments[4] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+segments[5] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+segments[6] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sistema_vinhovasf_top|rolhasBcd:rolhas_disp_conv|decoder:dec_dz
+S[0] => WideAnd0.IN0
+S[0] => WideAnd2.IN0
+S[0] => WideAnd5.IN0
+S[0] => WideAnd7.IN0
+S[0] => E_term1.IN0
+S[0] => WideAnd9.IN0
+S[0] => WideAnd10.IN0
+S[0] => WideAnd12.IN0
+S[0] => WideAnd14.IN0
+S[0] => WideAnd1.IN0
+S[0] => WideAnd3.IN0
+S[0] => WideAnd4.IN0
+S[0] => WideAnd6.IN0
+S[1] => WideAnd3.IN1
+S[1] => WideAnd4.IN1
+S[1] => WideAnd7.IN1
+S[1] => WideAnd11.IN0
+S[1] => WideAnd12.IN1
+S[1] => WideAnd14.IN1
+S[1] => WideAnd0.IN1
+S[1] => WideAnd1.IN1
+S[1] => WideAnd2.IN1
+S[1] => WideAnd5.IN1
+S[1] => WideAnd6.IN1
+S[1] => WideAnd8.IN0
+S[1] => WideAnd9.IN1
+S[1] => WideAnd13.IN0
+S[2] => WideAnd1.IN2
+S[2] => WideAnd2.IN2
+S[2] => WideAnd3.IN2
+S[2] => WideAnd6.IN2
+S[2] => WideAnd7.IN2
+S[2] => WideAnd8.IN1
+S[2] => WideAnd14.IN2
+S[2] => WideAnd0.IN2
+S[2] => WideAnd4.IN2
+S[2] => WideAnd5.IN2
+S[2] => WideAnd9.IN2
+S[2] => WideAnd10.IN1
+S[2] => WideAnd11.IN1
+S[2] => WideAnd13.IN1
+S[3] => WideAnd0.IN3
+S[3] => WideAnd1.IN3
+S[3] => WideAnd2.IN3
+S[3] => WideAnd3.IN3
+S[3] => WideAnd4.IN3
+S[3] => WideAnd6.IN3
+S[3] => WideAnd7.IN3
+S[3] => E_term1.IN1
+S[3] => WideAnd8.IN2
+S[3] => WideAnd10.IN2
+S[3] => WideAnd11.IN2
+S[3] => WideAnd12.IN2
+S[3] => WideAnd13.IN2
+S[3] => WideAnd14.IN3
+segments[0] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segments[1] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segments[2] <= WideAnd4.DB_MAX_OUTPUT_PORT_TYPE
+segments[3] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+segments[4] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+segments[5] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+segments[6] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sistema_vinhovasf_top|mef1_coordenadora:mef1
+clk => estado_atual~1.DATAIN
+reset => estado_atual~3.DATAIN
+start => always1.IN0
+tem_rolhas => always1.IN1
+tem_rolhas => always1.IN0
+garrafa_presente => always1.IN1
+processo_pronto => Selector2.IN3
+processo_pronto => Selector1.IN2
+cq_ok => Selector0.IN3
+cq_ok => Selector2.IN2
+motor_ligado <= motor_ligado.DB_MAX_OUTPUT_PORT_TYPE
+iniciar_enchimento <= iniciar_vedacao.DB_MAX_OUTPUT_PORT_TYPE
+iniciar_vedacao <= iniciar_vedacao.DB_MAX_OUTPUT_PORT_TYPE
+iniciar_cq <= iniciar_cq.DB_MAX_OUTPUT_PORT_TYPE
+estado_debug[0] <= estado_debug.DB_MAX_OUTPUT_PORT_TYPE
+estado_debug[1] <= estado_debug.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sistema_vinhovasf_top|mef2_enchimento:mef2
+clk => estado_atual~1.DATAIN
+reset => estado_atual~3.DATAIN
+iniciar_enchimento => Selector1.IN2
+iniciar_enchimento => Selector2.IN1
+iniciar_enchimento => Selector0.IN1
+sensor_nivel => Selector2.IN2
+sensor_nivel => Selector1.IN1
+valvula_enchimento <= valvula_enchimento.DB_MAX_OUTPUT_PORT_TYPE
+enchimento_concluido <= enchimento_concluido.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sistema_vinhovasf_top|mef3_vedacao:mef3
+clk => estado_atual~1.DATAIN
+reset => estado_atual~3.DATAIN
+iniciar_vedacao => always1.IN0
+iniciar_vedacao => Selector1.IN2
+iniciar_vedacao => Selector0.IN2
+enchimento_ok => always1.IN1
+tem_rolhas => always1.IN1
+vedacao_led <= consumir_rolha.DB_MAX_OUTPUT_PORT_TYPE
+vedacao_concluida <= vedacao_concluida.DB_MAX_OUTPUT_PORT_TYPE
+consumir_rolha <= consumir_rolha.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sistema_vinhovasf_top|mef4_controle_qualidade:mef4
+clk => estado_atual~1.DATAIN
+reset => estado_atual~3.DATAIN
+iniciar_cq => proximo_estado.MOVENDO_PARA_CQ.DATAB
+iniciar_cq => Selector2.IN3
+iniciar_cq => Selector0.IN1
+sensor_cq => led_aprovado.DATAB
+sensor_cq => led_descarte.DATAB
+motor_cq_ligado <= motor_cq_ligado.DB_MAX_OUTPUT_PORT_TYPE
+led_descarte <= led_descarte.DB_MAX_OUTPUT_PORT_TYPE
+led_aprovado <= led_aprovado.DB_MAX_OUTPUT_PORT_TYPE
+cq_ok <= cq_ok.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sistema_vinhovasf_top|contadorGarrafas:c_garrafas
+clk => clk.IN5
+reset => reset.IN5
+incG => Add0.IN5
+Q[0] <= DFF_simples_reset:ff0.port0
+Q[1] <= DFF_simples_reset:ff1.port0
+Q[2] <= DFF_simples_reset:ff2.port0
+Q[3] <= DFF_simples_reset:ff3.port0
+Q[4] <= DFF_simples_reset:ff4.port0
+carry_out <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sistema_vinhovasf_top|contadorGarrafas:c_garrafas|DFF_simples_reset:ff0
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|contadorGarrafas:c_garrafas|DFF_simples_reset:ff1
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|contadorGarrafas:c_garrafas|DFF_simples_reset:ff2
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|contadorGarrafas:c_garrafas|DFF_simples_reset:ff3
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|contadorGarrafas:c_garrafas|DFF_simples_reset:ff4
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|contadorDuzias:c_duzias
+clk => clk.IN4
+reset => reset.IN4
+incD => Add0.IN4
+Q[0] <= DFF_simples_reset:ff0.port0
+Q[1] <= DFF_simples_reset:ff1.port0
+Q[2] <= DFF_simples_reset:ff2.port0
+Q[3] <= DFF_simples_reset:ff3.port0
+carry_out <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|sistema_vinhovasf_top|contadorDuzias:c_duzias|DFF_simples_reset:ff0
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|contadorDuzias:c_duzias|DFF_simples_reset:ff1
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|contadorDuzias:c_duzias|DFF_simples_reset:ff2
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|contadorDuzias:c_duzias|DFF_simples_reset:ff3
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+D => Q~reg0.DATAIN
+clk => Q~reg0.CLK
+reset => Q~reg0.ACLR
+
+
+|sistema_vinhovasf_top|decoder:decoderDuzias
+S[0] => WideAnd0.IN0
+S[0] => WideAnd2.IN0
+S[0] => WideAnd5.IN0
+S[0] => WideAnd7.IN0
+S[0] => E_term1.IN0
+S[0] => WideAnd9.IN0
+S[0] => WideAnd10.IN0
+S[0] => WideAnd12.IN0
+S[0] => WideAnd14.IN0
+S[0] => WideAnd1.IN0
+S[0] => WideAnd3.IN0
+S[0] => WideAnd4.IN0
+S[0] => WideAnd6.IN0
+S[1] => WideAnd3.IN1
+S[1] => WideAnd4.IN1
+S[1] => WideAnd7.IN1
+S[1] => WideAnd11.IN0
+S[1] => WideAnd12.IN1
+S[1] => WideAnd14.IN1
+S[1] => WideAnd0.IN1
+S[1] => WideAnd1.IN1
+S[1] => WideAnd2.IN1
+S[1] => WideAnd5.IN1
+S[1] => WideAnd6.IN1
+S[1] => WideAnd8.IN0
+S[1] => WideAnd9.IN1
+S[1] => WideAnd13.IN0
+S[2] => WideAnd1.IN2
+S[2] => WideAnd2.IN2
+S[2] => WideAnd3.IN2
+S[2] => WideAnd6.IN2
+S[2] => WideAnd7.IN2
+S[2] => WideAnd8.IN1
+S[2] => WideAnd14.IN2
+S[2] => WideAnd0.IN2
+S[2] => WideAnd4.IN2
+S[2] => WideAnd5.IN2
+S[2] => WideAnd9.IN2
+S[2] => WideAnd10.IN1
+S[2] => WideAnd11.IN1
+S[2] => WideAnd13.IN1
+S[3] => WideAnd0.IN3
+S[3] => WideAnd1.IN3
+S[3] => WideAnd2.IN3
+S[3] => WideAnd3.IN3
+S[3] => WideAnd4.IN3
+S[3] => WideAnd6.IN3
+S[3] => WideAnd7.IN3
+S[3] => E_term1.IN1
+S[3] => WideAnd8.IN2
+S[3] => WideAnd10.IN2
+S[3] => WideAnd11.IN2
+S[3] => WideAnd12.IN2
+S[3] => WideAnd13.IN2
+S[3] => WideAnd14.IN3
+segments[0] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segments[1] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+segments[2] <= WideAnd4.DB_MAX_OUTPUT_PORT_TYPE
+segments[3] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+segments[4] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+segments[5] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+segments[6] <= comb.DB_MAX_OUTPUT_PORT_TYPE
+
+

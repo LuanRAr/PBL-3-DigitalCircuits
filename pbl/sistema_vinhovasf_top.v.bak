@@ -1,0 +1,18 @@
+module sistema_vinhovasf_top (
+    // Entradas da placa
+    input wire CLK,                    // Clock 50MHz
+    input wire [1:0] KEY,              // KEY[1:0] (ativo baixo)
+    input wire [9:0] SW,               // SW[9:0]
+    
+    // Saídas da placa
+    output wire [9:0] LEDR,            // LEDs vermelhos
+    output wire [6:0] HEX0,            // Display 7seg 0 (unidades dispensador)
+    output wire [6:0] HEX1,            // Display 7seg 1 (dezenas dispensador)
+    output wire [6:0] HEX2,            // Display 7seg 2 (unidades armazém)
+    output wire [6:0] HEX3             // Display 7seg 3 (dezenas armazém)
+);
+
+
+
+
+endmodule

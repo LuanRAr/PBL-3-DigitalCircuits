@@ -1,0 +1,16 @@
+Analysis & Synthesis Status : Successful - Wed Dec 10 21:00:37 2025
+Quartus Prime Version : 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+Revision Name : zeuz
+Top-level Entity Name : sistema_vinhovasf_top
+Family : MAX 10
+Total logic elements : 125
+    Total combinational functions : 121
+    Dedicated logic registers : 62
+Total registers : 62
+Total pins : 41
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0
+UFM blocks : 0
+ADC blocks : 0

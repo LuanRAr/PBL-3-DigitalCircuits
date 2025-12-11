@@ -1,0 +1,169 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "LED_Pulse",
+					"strict" : false
+				},
+				{
+					"name" : "LED_Div",
+					"strict" : false
+				},
+				{
+					"name" : "iniciar_vedacao_debug",
+					"strict" : false
+				},
+				{
+					"name" : "LEDR[0]",
+					"strict" : false
+				},
+				{
+					"name" : "LEDR[1]",
+					"strict" : false
+				},
+				{
+					"name" : "LEDR[2]",
+					"strict" : false
+				},
+				{
+					"name" : "LEDR[3]",
+					"strict" : false
+				},
+				{
+					"name" : "LEDR[4]",
+					"strict" : false
+				},
+				{
+					"name" : "LEDR[5]",
+					"strict" : false
+				},
+				{
+					"name" : "LEDR[6]",
+					"strict" : false
+				},
+				{
+					"name" : "LEDR[7]",
+					"strict" : false
+				},
+				{
+					"name" : "LEDR[8]",
+					"strict" : false
+				},
+				{
+					"name" : "LEDR[9]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_unidade[0]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_unidade[1]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_unidade[2]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_unidade[3]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_unidade[4]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_unidade[5]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_unidade[6]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_dezena[0]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_dezena[2]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_dezena[3]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_dezena[4]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_dezena[5]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_dispensador_dezena[6]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_duzias_unidade[0]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_duzias_unidade[1]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_duzias_unidade[2]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_duzias_unidade[3]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_duzias_unidade[4]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_duzias_unidade[5]",
+					"strict" : false
+				},
+				{
+					"name" : "segments_duzias_unidade[6]",
+					"strict" : false
+				},
+				{
+					"name" : "entrada",
+					"strict" : false
+				},
+				{
+					"name" : "sensor_cq",
+					"strict" : false
+				},
+				{
+					"name" : "sensor_garrafa",
+					"strict" : false
+				},
+				{
+					"name" : "reset",
+					"strict" : false
+				},
+				{
+					"name" : "sensor_nivel",
+					"strict" : false
+				},
+				{
+					"name" : "adicionar_rolha",
+					"strict" : false
+				},
+				{
+					"name" : "CLOCK_50",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

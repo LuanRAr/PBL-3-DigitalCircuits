@@ -1,0 +1,29 @@
+module level_to_pulse_mealy (
+    input  wire clk,
+    input  wire reset,
+    input  wire entrada, // botão
+    output wire pulso    // saída: pulso
+);
+
+    // Memórias (estados)
+    reg m1, m2;
+
+    // Próximos estados
+    wire prox_m1, prox_m2;
+
+    // Lógica combinacional
+    assign prox_m1 = entrada;
+    assign prox_m2 = entrada & m1;
+    assign pulso   = entrada & ~m1;
+
+    // Flip-flops para armazenar os estados
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
+            m1 <= 1'b0;
+            m2 <= 1'b0;
+        end else begin
+            m1 <= prox_m1;
+            m2 <= prox_m2;
+        end
+    end
+endmodule

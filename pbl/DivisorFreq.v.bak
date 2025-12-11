@@ -1,0 +1,33 @@
+module DivisorFreq (input clk, output slow_clk);
+    wire [25:0] Q;
+
+    DFF_simples ff0 (Q[0], ~Q[0], clk);
+    DFF_simples ff1 (Q[1], ~Q[1], Q[0]);
+    DFF_simples ff2 (Q[2], ~Q[2], Q[1]);
+    DFF_simples ff3 (Q[3], ~Q[3], Q[2]);
+    DFF_simples ff4 (Q[4], ~Q[4], Q[3]);
+    DFF_simples ff5 (Q[5], ~Q[5], Q[4]);
+    DFF_simples ff6 (Q[6], ~Q[6], Q[5]);
+    DFF_simples ff7 (Q[7], ~Q[7], Q[6]);
+    DFF_simples ff8 (Q[8], ~Q[8], Q[7]);
+    DFF_simples ff9 (Q[9], ~Q[9], Q[8]);
+    DFF_simples ff10 (Q[10], ~Q[10], Q[9]);
+    DFF_simples ff11 (Q[11], ~Q[11], Q[10]);
+    DFF_simples ff12 (Q[12], ~Q[12], Q[11]);
+    DFF_simples ff13 (Q[13], ~Q[13], Q[12]);
+    DFF_simples ff14 (Q[14], ~Q[14], Q[13]);
+    DFF_simples ff15 (Q[15], ~Q[15], Q[14]);
+    DFF_simples ff16 (Q[16], ~Q[16], Q[15]);
+    DFF_simples ff17 (Q[17], ~Q[17], Q[16]);
+    DFF_simples ff18 (Q[18], ~Q[18], Q[17]);
+    DFF_simples ff19 (Q[19], ~Q[19], Q[18]);
+    DFF_simples ff20 (Q[20], ~Q[20], Q[19]);
+    DFF_simples ff21 (Q[21], ~Q[21], Q[20]);
+    DFF_simples ff22 (Q[22], ~Q[22], Q[21]);
+    DFF_simples ff23 (Q[23], ~Q[23], Q[22]);
+    DFF_simples ff24 (Q[24], ~Q[24], Q[23]);
+    DFF_simples ff25 (Q[25], ~Q[25], Q[24]);
+
+    // Saída do divisor: clock lento (visível)
+    assign slow_clk = Q[25];
+endmodule

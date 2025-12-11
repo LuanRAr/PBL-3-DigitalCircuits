@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBL3 - Sistema de Automação VINHO - Zeu e Luan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #f8f9fa;
+            padding: 15px 30px;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        nav button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        nav button.active {
+            background: #764ba2;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 40px;
+            min-height: 600px;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+
+        .intro-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 30px 0;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .image-caption {
+            margin-top: 15px;
+            font-style: italic;
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .mef-box {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .mef-box h4 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .mef-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .info-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        ul {
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+
+        ul li {
+            margin: 8px 0;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .footer-nav {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .footer-nav button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .footer-nav button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .footer-nav button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .estados-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .estado-badge {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .test-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .test-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .test-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .test-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .test-table tr:hover {
+            background: #e7f3ff;
+        }
+
+        .passo-num {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .entrada {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .saida {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .roteiro-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Automação VINHO - Zeu e Luan</h1>
+            <p>Projeto PBL3 - Máquinas de Estado Finitas (MEFs)</p>
+        </header>
+
+        <nav>
+            <button onclick="showSlide(0)" class="active">Introdução</button>
+            <button onclick="showSlide(1)">Visão Geral</button>
+            <button onclick="showSlide(2)">MEF1 - Coordenadora</button>
+            <button onclick="showSlide(3)">MEF2 - Enchimento</button>
+            <button onclick="showSlide(4)">MEF3 - Vedação</button>
+            <button onclick="showSlide(5)">MEF4 - Controle Qualidade</button>
+            <button onclick="showSlide(6)">Módulos Auxiliares</button>
+            <button onclick="showSlide(7)">Roteiro de Testes</button>
+        </nav>
+
+        <div class="content">
+            <!-- SLIDE 0: INTRODUÇÃO -->
+            <div class="slide active" id="slide0">
+                <h2>Introdução</h2>
+                <div class="intro-text">
+                    <p>
+                        Este projeto implementa um <strong>sistema automatizado de enchimento e vedação de garrafas de vinho</strong> 
+                        utilizando <strong>5 Máquinas de Estado Finitas (MEFs)</strong> modulares e independentes.
+                    </p>
+                    
+                    <div class="highlight">
+                        <strong>🎯 Objetivo Principal:</strong> Controlar o fluxo completo desde a detecção da garrafa até 
+                        o controle de qualidade, garantindo enchimento, vedação com rolhas e classificação final.
+                    </div>
+                    <h3>Características Principais:</h3>
+                    <ul>
+                        <li><strong>Arquitetura Modular:</strong> 5 MEFs independentes, cada uma com função específica</li>
+                        <li><strong>Complexidade Reduzida:</strong> Máximo de 5 entradas por MEF (tentamos realizar tudo com apenas 1 maquina com varias entradas e ficou muito grande)</li>
+                        <li><strong>Comunicação Hierárquica:</strong> MEF1 coordena as demais através de sinais de controle</li>
+                        <li><strong>Gerenciamento de Estoque:</strong> Sistema automático de reabastecimento de rolhas</li>
+                        <li><strong>100% Combinacional:</strong> Lógica de saída baseada apenas em estado atual (Moore)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SLIDE 1: VISÃO GERAL -->
+            <div class="slide" id="slide1">
+                <h2>Visão Geral do Sistema</h2>
+                <div class="image-container">
+                    <img src="imagens_pbl/geral.png" alt="Diagrama Geral do Sistema">
+                    <div class="image-caption">
+                        <strong>Figura 1:</strong> Arquitetura completa do sistema mostrando todas as MEFs e módulos auxiliares
+                    </div>
+                </div>
+                <div class="intro-text">
+                    <p>
+                        O sistema é composto por <strong>5 Máquinas de Estado</strong> que trabalham de forma coordenada:
+                    </p>
+                    <ul>
+                        <li><strong>MEF1 - Coordenadora:</strong> Controla o fluxo geral, ativando as outras MEFs sequencialmente</li>
+                        <li><strong>MEF2 - Enchimento:</strong> Gerencia o processo de enchimento da garrafa</li>
+                        <li><strong>MEF3 - Vedação:</strong> Controla a vedação e consumo de rolhas</li>
+                        <li><strong>MEF4 - Controle de Qualidade:</strong> Verifica qualidade e move garrafa para área de descarte/aprovação</li>
+                        <li><strong>Registrador de Rolhas:</strong> Gerencia estoque e reabastecimento automático</li>
+                    </ul>
+                    <div class="highlight">
+                        <strong>💡 Vantagem da Modularização:</strong> Cada MEF tem no máximo 5 entradas, resultando em tabelas 
+                        de transição com no máximo 32 linhas x quantidade de estados (maior maquina MEF1)
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: MEF1 -->
+            <div class="slide" id="slide2">
+                <h2>MEF1 - Coordenadora Principal</h2>
+                <div class="image-container">
+                    <img src="imagens_pbl/tabela_verdade_mef1.png" alt="Tabela Verdade MEF1">
+                    <div class="image-caption">
+                        <strong>Figura 2:</strong> Tabela verdade da MEF1 - Coordenadora Principal
+                    </div>
+                </div>
+                <div class="mef-box">
+                    <h4>Função</h4>
+                    <p>Coordena todo o fluxo do sistema, ativando as outras MEFs na sequência correta e controlando o motor da esteira.</p>
+                    
+                    <div class="mef-info">
+                        <div class="info-item">
+                            <strong>Estados:</strong>
+                            <div class="estados-list">
+                                <span class="estado-badge">IDLE</span>
+                                <span class="estado-badge">AGUARDANDO_GARRAFA</span>
+                                <span class="estado-badge">PROCESSANDO_GARRAFA</span>
+                                <span class="estado-badge">CONTROLE_QUALIDADE</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <strong>Entradas:</strong>
+                            <ul>
+                                <li>start (KEY0)</li>
+                                <li>tem_rolhas</li>
+                                <li>garrafa_presente (SW0)</li>
+                                <li>processo_pronto</li>
+                                <li>cq_ok</li>
+                            </ul>
+                        </div>
+                        <div class="info-item">
+                            <strong>Saídas:</strong>
+                            <ul>
+                                <li>motor_ligado</li>
+                                <li>iniciar_enchimento</li>
+                                <li>iniciar_vedacao</li>
+                                <li>iniciar_cq</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <h3>Fluxo de Operação:</h3>
+                <ol>
+                    <li><strong>IDLE:</strong> Aguarda start + tem_rolhas para iniciar</li>
+                    <li><strong>AGUARDANDO_GARRAFA:</strong> Motor ligado, aguarda garrafa_presente</li>
+                    <li><strong>PROCESSANDO_GARRAFA:</strong> Ativa MEF2 (enchimento) e MEF3 (vedação)</li>
+                    <li><strong>CONTROLE_QUALIDADE:</strong> Ativa MEF4 para verificação final</li>
+                </ol>
+            </div>
+
+            <!-- SLIDE 3: MEF2 -->
+            <div class="slide" id="slide3">
+                <h2>MEF2 - Controle de Enchimento</h2>
+                <div class="mef-box">
+                    <h4>Função</h4>
+                    <p>Controla o processo de enchimento da garrafa, ativando a válvula quando solicitado e aguardando o sensor de nível.</p>
+                    
+                    <div class="mef-info">
+                        <div class="info-item">
+                            <strong>Estados:</strong>
+                            <div class="estados-list">
+                                <span class="estado-badge">IDLE</span>
+                                <span class="estado-badge">ENCHENDO</span>
+                                <span class="estado-badge">COMPLETO</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <strong>Entradas:</strong>
+                            <ul>
+                                <li>iniciar_enchimento (da MEF1)</li>
+                                <li>sensor_nivel (SW1)</li>
+                            </ul>
+                        </div>
+                        <div class="info-item">
+                            <strong>Saídas:</strong>
+                            <ul>
+                                <li>valvula_enchimento</li>
+                                <li>enchimento_concluido</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <h3>Fluxo de Operação:</h3>
+                <ol>
+                    <li><strong>IDLE:</strong> Aguarda sinal iniciar_enchimento da MEF1</li>
+                    <li><strong>ENCHENDO:</strong> Válvula aberta, aguarda sensor_nivel = 1</li>
+                    <li><strong>COMPLETO:</strong> Sinaliza conclusão e aguarda iniciar_enchimento = 0</li>
+                </ol>
+                <div class="highlight">
+                    <strong>⚠️ Importante:</strong> MEF2 permanece em COMPLETO até que iniciar_enchimento volte a 0, 
+                    evitando loops indesejados quando o sensor é desativado.
+                </div>
+            </div>
+
+            <!-- SLIDE 4: MEF3 -->
+            <div class="slide" id="slide4">
+                <h2>MEF3 - Controle de Vedação</h2>
+                <div class="mef-box">
+                    <h4>Função</h4>
+                    <p>Controla o processo de vedação da garrafa, consome uma rolha do estoque e sinaliza conclusão.</p>
+                    
+                    <div class="mef-info">
+                        <div class="info-item">
+                            <strong>Estados:</strong>
+                            <div class="estados-list">
+                                <span class="estado-badge">IDLE</span>
+                                <span class="estado-badge">VEDANDO</span>
+                                <span class="estado-badge">COMPLETO</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <strong>Entradas:</strong>
+                            <ul>
+                                <li>iniciar_vedacao (da MEF1)</li>
+                                <li>enchimento_ok (da MEF2)</li>
+                                <li>tem_rolhas</li>
+                            </ul>
+                        </div>
+                        <div class="info-item">
+                            <strong>Saídas:</strong>
+                            <ul>
+                                <li>vedacao_led</li>
+                                <li>vedacao_concluida</li>
+                                <li>consumir_rolha (pulso)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <h3>Fluxo de Operação:</h3>
+                <ol>
+                    <li><strong>IDLE:</strong> Aguarda iniciar_vedacao + enchimento_ok + tem_rolhas</li>
+                    <li><strong>VEDANDO:</strong> Ativa atuador e gera pulso consumir_rolha (1 ciclo)</li>
+                    <li><strong>COMPLETO:</strong> Sinaliza conclusão e aguarda iniciar_vedacao = 0</li>
+                </ol>
+                <div class="highlight">
+                    <strong>🔑 Característica:</strong> Vedação é instantânea (1 ciclo de clock). O pulso consumir_rolha 
+                    é gerado apenas na transição para VEDANDO, garantindo consumo único.
+                </div>
+            </div>
+
+            <!-- SLIDE 5: MEF4 -->
+            <div class="slide" id="slide5">
+                <h2>MEF4 - Controle de Qualidade</h2>
+                <div class="mef-box">
+                    <h4>Função</h4>
+                    <p>Move a garrafa para área de controle de qualidade, verifica aprovação/descarte e controla o motor durante o processo.</p>
+                    
+                    <div class="mef-info">
+                        <div class="info-item">
+                            <strong>Estados:</strong>
+                            <div class="estados-list">
+                                <span class="estado-badge">IDLE</span>
+                                <span class="estado-badge">MOVENDO_PARA_CQ</span>
+                                <span class="estado-badge">VERIFICANDO_CQ</span>
+                                <span class="estado-badge">FINALIZANDO</span>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <strong>Entradas:</strong>
+                            <ul>
+                                <li>iniciar_cq (da MEF1)</li>
+                                <li>sensor_cq (SW2)</li>
+                            </ul>
+                        </div>
+                        <div class="info-item">
+                            <strong>Saídas:</strong>
+                            <ul>
+                                <li>motor_cq_ligado</li>
+                                <li>led_descarte</li>
+                                <li>led_aprovado</li>
+                                <li>cq_ok</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <h3>Fluxo de Operação:</h3>
+                <ol>
+                    <li><strong>IDLE:</strong> Aguarda sinal iniciar_cq da MEF1</li>
+                    <li><strong>MOVENDO_PARA_CQ:</strong> Motor ligado (1 ciclo) para mover garrafa</li>
+                    <li><strong>VERIFICANDO_CQ:</strong> Motor desligado, analisa sensor_cq (0=descarte, 1=aprovado)</li>
+                    <li><strong>FINALIZANDO:</strong> Motor ligado novamente, sinaliza cq_ok</li>
+                </ol>
+                <div class="highlight">
+                    <strong>🎯 Lógica do Estado VERIFICANDO_CQ:</strong><br>
+                    • <strong>Motor desligado:</strong> A garrafa para de se mover na esteira para que possa ser analisada (não está em movimento)<br>
+                    • <strong>Lógica combinacional:</strong> Os LEDs (descarte/aprovado) são determinados <strong>instantaneamente</strong> pelo valor do sensor_cq:<br>
+                    &nbsp;&nbsp;&nbsp;→ Se sensor_cq = 0 → LED descarte acende<br>
+                    &nbsp;&nbsp;&nbsp;→ Se sensor_cq = 1 → LED aprovado acende<br>
+                    • Não precisa esperar clock: a saída muda imediatamente quando o sensor muda
+                </div>
+            </div>
+
+            <!-- SLIDE 6: MÓDULOS AUXILIARES -->
+            <div class="slide" id="slide6">
+                <h2>Módulos Auxiliares</h2>
+                
+                <div class="mef-box">
+                    <h4>1. Registrador de Rolhas</h4>
+                    <div class="image-container">
+                        <img src="imagens_pbl/NOVO_ROLHAS.png" alt="Registrador de Rolhas">
+                    </div>
+                    <p><strong>Função:</strong> Gerencia estoque de rolhas (armazém e dispensador) com reabastecimento automático.</p>
+                    <ul>
+                        <li><strong>Armazém:</strong> 31 rolhas inicialmente</li>
+                        <li><strong>Dispensador:</strong> 15 rolhas inicialmente</li>
+                        <li><strong>Reabastecimento:</strong> Automático quando dispensador = 0</li>
+                        <li><strong>Saídas:</strong> tem_rolhas, sem_rolhas</li>
+                    </ul>
+                </div>
+
+                <div class="mef-box">
+                    <h4>2. Divisor de Frequência</h4>
+                    <div class="image-container">
+                        <img src="imagens_pbl/Divisor_Frequencia.png" alt="Divisor de Frequência">
+                    </div>
+                    <p><strong>Função:</strong> Divide o clock de 50MHz para criar um clock lento (~1Hz) usado no sistema.</p>
+                    <ul>
+                        <li><strong>Entrada:</strong> CLOCK_50 (50MHz)</li>
+                        <li><strong>Saída:</strong> slow_clk (~1Hz)</li>
+                        <li><strong>Implementação:</strong> Cascata de flip-flops D</li>
+                    </ul>
+                </div>
+
+                <div class="mef-box">
+                    <h4>3. Level to Pulse (Mealy)</h4>
+                    <p><strong>Função:</strong> Converte sinal de nível (botão pressionado) em pulso único (1 ciclo).</p>
+                    <ul>
+                        <li><strong>Entrada:</strong> entrada (KEY1)</li>
+                        <li><strong>Saída:</strong> LED_Pulse (pulso limpo)</li>
+                        <li><strong>Uso:</strong> Gera start limpo para MEF1 e registrador</li>
+                    </ul>
+                </div>
+
+                <div class="mef-box">
+                    <h4>4. Flip-Flop D</h4>
+                    <div class="image-container">
+                        <img src="imagens_pbl/dff.jpeg" alt="Flip-Flop D">
+                    </div>
+                    <p><strong>Função:</strong> Elemento básico de memória usado em todas as MEFs para armazenar estado.</p>
+                    <ul>
+                        <li><strong>Reset assíncrono:</strong> Inicializa estados para IDLE</li>
+                        <li><strong>Clock síncrono:</strong> Atualiza estado na borda de subida</li>
+                    </ul>
+                </div>
+
+                <div class="highlight">
+                    <strong>🔧 Sincronização:</strong> Todos os sinais assíncronos (botões, switches) são sincronizados 
+                    com 2 flip-flops antes de entrar na lógica combinacional, evitando metastabilidade e valores 'X'.
+                </div>
+            </div>
+
+            <!-- SLIDE 7: ROTEIRO DE TESTES -->
+            <div class="slide" id="slide7">
+                <h2>Roteiro de Testes na FPGA</h2>
+                
+                <div class="roteiro-item">
+                    <h3>📋 Instruções Gerais:</h3>
+                    <ul>
+                        <li>Este roteiro simula o funcionamento completo do sistema na FPGA</li>
+                        <li>Observe os LEDs para verificar o comportamento de cada etapa</li>
+                        <li>Os switches devem ser ativados/desativados na sequência indicada</li>
+                        <li><strong>KEY1</strong> = Start do sistema (entrada)</li>
+                        <li><strong>KEY0</strong> = Adicionar rolhas manualmente (adicionar_rolha)</li>
+                        <li><strong>SW9</strong> = Reset do sistema</li>
+                        <li><strong>SW0</strong> = Sensor CQ (sensor_cq)</li>
+                        <li><strong>SW1</strong> = Sensor garrafa (sensor_garrafa)</li>
+                        <li><strong>SW2</strong> = Sensor nível (sensor_nivel)</li>
+                    </ul>
+                </div>
+
+                <h3>🔬 Tabela de Testes - Fluxo Completo</h3>
+                <table class="test-table">
+                    <thead>
+                        <tr>
+                            <th>Passo</th>
+                            <th>Ação na FPGA (Entrada)</th>
+                            <th>Resultado Esperado (Saída/LEDs)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="passo-num">1</span></td>
+                            <td><span class="entrada">Ativar SW9 (reset) ou pressionar KEY1 (start)</span></td>
+                            <td>
+                                <span class="saida">• Sistema reinicia</span><br>
+                                <span class="saida">• LEDR[5] acende (IDLE)</span><br>
+                                <span class="saida">• Contadores: Armazém=31, Dispensador=15</span><br>
+                                <span class="saida">• tem_rolhas = 1</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="passo-num">2</span></td>
+                            <td><span class="entrada">Aguardar (sistema em IDLE)</span></td>
+                            <td>
+                                <span class="saida">• LEDR[5] permanece aceso (IDLE)</span><br>
+                                <span class="saida">• LEDR[9] (Motor) = 0</span><br>
+                                <span class="saida">• Todos os outros LEDs = 0</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="passo-num">3</span></td>
+                            <td><span class="entrada">Pressionar KEY1 (start/entrada)</span></td>
+                            <td>
+                                <span class="saida">• LEDR[5] apaga, LEDR[4] acende (AGUARDANDO_GARRAFA)</span><br>
+                                <span class="saida">• LEDR[9] (Motor) acende</span><br>
+                                <span class="saida">• Sistema aguarda garrafa</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="passo-num">4</span></td>
+                            <td><span class="entrada">Ativar SW1 (sensor_garrafa = 1)</span></td>
+                            <td>
+                                <span class="saida">• LEDR[4] apaga, LEDR[3] acende (PROCESSANDO_GARRAFA)</span><br>
+                                <span class="saida">• LEDR[9] (Motor) apaga</span><br>
+                                <span class="saida">• LEDR[8] (Válvula) acende (MEF2 iniciou enchimento)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="passo-num">5</span></td>
+                            <td><span class="entrada">Ativar SW2 (sensor_nivel = 1)</span></td>
+                            <td>
+                                <span class="saida">• LEDR[8] (Válvula) apaga</span><br>
+                                <span class="saida">• LEDR[7] (Vedação) acende (MEF3 iniciou vedação)</span><br>
+                                <span class="saida">• 1 rolha consumida (Dispensador: 15 → 14)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="passo-num">6</span></td>
+                            <td><span class="entrada">Aguardar 1 ciclo de clock</span></td>
+                            <td>
+                                <span class="saida">• LEDR[7] (Vedação) apaga</span><br>
+                                <span class="saida">• LEDR[3] apaga, LEDR[2] acende (CONTROLE_QUALIDADE)</span><br>
+                                <span class="saida">• LEDR[6] acende (iniciar_cq ativo)</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="passo-num">7</span></td>
+                            <td><span class="entrada">Aguardar (MEF4 move garrafa)</span></td>
+                            <td>
+                                <span class="saida">• LEDR[9] (Motor CQ) acende brevemente (1 ciclo)</span><br>
+                                <span class="saida">• Motor desliga para análise</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="passo-num">8</span></td>
+                            <td><span class="entrada">Ativar SW0 = 1 (sensor_cq = aprovado)</span></td>
+                            <td>
+                                <span class="saida">• LEDR[0] (Aprovado) acende</span><br>
+                                <span class="saida">• LEDR[1] (Descarte) permanece apagado</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="passo-num">9</span></td>
+                            <td><span class="entrada">Aguardar (MEF4 finaliza)</span></td>
+                            <td>
+                                <span class="saida">• LEDR[9] (Motor) acende novamente</span><br>
+                                <span class="saida">• LEDR[2] apaga, LEDR[4] acende (volta para AGUARDANDO_GARRAFA)</span><br>
+                                <span class="saida">• Sistema pronto para próxima garrafa</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="passo-num">10</span></td>
+                            <td><span class="entrada">Desativar SW1 (garrafa saiu)</span></td>
+                            <td>
+                                <span class="saida">• LEDR[4] permanece aceso</span><br>
+                                <span class="saida">• LEDR[9] (Motor) continua ligado</span><br>
+                                <span class="saida">• Sistema aguarda próxima garrafa</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>🧪 Testes Adicionais</h3>
+                <table class="test-table">
+                    <thead>
+                        <tr>
+                            <th>Teste</th>
+                            <th>Ação</th>
+                            <th>Resultado Esperado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Teste: Sem Rolhas</strong></td>
+                            <td><span class="entrada">Consumir todas as 15 rolhas do dispensador</span></td>
+                            <td>
+                                <span class="saida">• Reabastecimento automático: 15 rolhas do armazém → dispensador</span><br>
+                                <span class="saida">• Armazém: 31 → 16, Dispensador: 0 → 15</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Teste: Reabastecimento Manual</strong></td>
+                            <td><span class="entrada">Pressionar KEY0 (adicionar_rolha)</span></td>
+                            <td>
+                                <span class="saida">• Armazém volta para 31</span><br>
+                                <span class="saida">• Dispensador volta para 15</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Teste: Descarte</strong></td>
+                            <td><span class="entrada">No passo 8, usar SW0 = 0 (sensor_cq = descarte)</span></td>
+                            <td>
+                                <span class="saida">• LEDR[1] (Descarte) acende</span><br>
+                                <span class="saida">• LEDR[0] (Aprovado) permanece apagado</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Teste: Reset Durante Operação</strong></td>
+                            <td><span class="entrada">Ativar SW9 (reset) durante qualquer estado</span></td>
+                            <td>
+                                <span class="saida">• Sistema volta para IDLE (LEDR[5] acende)</span><br>
+                                <span class="saida">• Todos os processos são interrompidos</span><br>
+                                <span class="saida">• Contadores reiniciam (31/15)</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="highlight">
+                    <strong>📌 Mapeamento de LEDs:</strong><br>
+                    • <strong>LEDR[9] (PIN_B11):</strong> Motor (MEF1 ou MEF4)<br>
+                    • <strong>LEDR[8] (PIN_A11):</strong> Válvula de Enchimento (MEF2)<br>
+                    • <strong>LEDR[7] (PIN_D14):</strong> Vedação (MEF3)<br>
+                    • <strong>LEDR[6] (PIN_H14):</strong> Iniciar CQ (MEF4)<br>
+                    • <strong>LEDR[5] (PIN_C13):</strong> Estado IDLE (MEF1)<br>
+                    • <strong>LEDR[4] (PIN_D13):</strong> Estado AGUARDANDO_GARRAFA (MEF1)<br>
+                    • <strong>LEDR[3] (PIN_B10):</strong> Estado PROCESSANDO_GARRAFA (MEF1)<br>
+                    • <strong>LEDR[2] (PIN_A10):</strong> Estado CONTROLE_QUALIDADE (MEF1)<br>
+                    • <strong>LEDR[1] (PIN_A9):</strong> Descarte (MEF4)<br>
+                    • <strong>LEDR[0] (PIN_H13):</strong> Aprovado (MEF4)
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-nav">
+            <button id="prevBtn" onclick="changeSlide(-1)" disabled>← Anterior</button>
+            <span style="margin: 0 20px; font-weight: bold;">
+                <span id="currentSlide">1</span> / <span id="totalSlides">8</span>
+            </span>
+            <button id="nextBtn" onclick="changeSlide(1)">Próximo →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 8;
+
+        function showSlide(n) {
+            // Remove active de todos os slides e botões
+            document.querySelectorAll('.slide').forEach(slide => slide.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            
+            // Ativa slide e botão correspondente
+            document.getElementById('slide' + n).classList.add('active');
+            document.querySelectorAll('nav button')[n].classList.add('active');
+            
+            currentSlide = n;
+            updateNavigation();
+        }
+
+        function changeSlide(direction) {
+            const newSlide = currentSlide + direction;
+            if (newSlide >= 0 && newSlide < totalSlides) {
+                showSlide(newSlide);
+            }
+        }
+
+        function updateNavigation() {
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        // Navegação por teclado
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Inicializa
+        updateNavigation();
+    </script>
+</body>
+</html>

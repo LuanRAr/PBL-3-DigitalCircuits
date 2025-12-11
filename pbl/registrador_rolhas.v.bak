@@ -1,0 +1,57 @@
+// ============================================================================
+// REGISTRADOR DE ROLHAS (Flip-flop tipo D)
+// ============================================================================
+// Armazena quantidade de rolhas no armazém e no dispensador
+// Flip-flops tipo D: 2 contadores (armazem e dispensador)
+// ============================================================================
+
+module registrador_rolhas (
+    input wire clk,
+    input wire reset,                  // KEY0 - reset/start
+    input wire consumir_rolha,         // Pulso para decrementar
+    input wire sw7_add_rolha,          // SW7 para adicionar manualmente
+    output reg [6:0] contador_armazem,      // 0-99 (armazém principal)
+    output reg [6:0] contador_dispensador,  // 0-99 (dispensador de trabalho)
+    output wire tem_rolhas             // Indica se há rolhas disponíveis
+);
+
+    // Valores iniciais
+    parameter ARMAZEM_INICIAL = 7'd99;
+    parameter DISPENSADOR_INICIAL = 7'd15;
+    parameter LIMITE_REABASTECIMENTO = 7'd5;
+    parameter QUANTIDADE_REABASTECIMENTO = 7'd15;
+
+    // Sinal combinacional: tem rolhas
+    assign tem_rolhas = (contador_dispensador > 7'd0);
+
+    // Atualização dos contadores (Flip-flops tipo D)
+    always @(posedge clk, posedge reset) begin
+        if (reset) begin
+            // Reset: carrega valores iniciais
+            contador_armazem <= ARMAZEM_INICIAL;           // 99 rolhas no armazém
+            contador_dispensador <= DISPENSADOR_INICIAL;   // 15 rolhas no dispensador
+        end
+        else begin
+            // Adição manual (SW7)
+            if (sw7_add_rolha & (contador_dispensador < 7'd99)) begin
+                contador_dispensador <= contador_dispensador + 7'd1;
+            end
+            // Consumo de rolha
+            else if (consumir_rolha & (contador_dispensador > 7'd0)) begin
+                contador_dispensador <= contador_dispensador - 7'd1;
+                
+                // Reabastecimento automático quando <= 5
+                if (contador_dispensador <= LIMITE_REABASTECIMENTO + 7'd1) begin
+                    if (contador_armazem >= QUANTIDADE_REABASTECIMENTO) begin
+                        contador_dispensador <= contador_dispensador - 7'd1 + QUANTIDADE_REABASTECIMENTO;
+                        contador_armazem <= contador_armazem - QUANTIDADE_REABASTECIMENTO;
+                    end
+                end
+            end
+        end
+    end
+
+endmodule
+
+
+

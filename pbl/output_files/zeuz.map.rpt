@@ -1,0 +1,660 @@
+Analysis & Synthesis report for zeuz
+Wed Dec 10 21:00:37 2025
+Quartus Prime Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |sistema_vinhovasf_top|mef4_controle_qualidade:mef4|estado_atual
+  9. State Machine - |sistema_vinhovasf_top|mef3_vedacao:mef3|estado_atual
+ 10. State Machine - |sistema_vinhovasf_top|mef2_enchimento:mef2|estado_atual
+ 11. State Machine - |sistema_vinhovasf_top|mef1_coordenadora:mef1|estado_atual
+ 12. Registers Removed During Synthesis
+ 13. General Register Statistics
+ 14. Inverted Register Statistics
+ 15. Parameter Settings for User Entity Instance: registrador_rolhas:reg_rolhas
+ 16. Parameter Settings for User Entity Instance: mef1_coordenadora:mef1
+ 17. Parameter Settings for User Entity Instance: mef2_enchimento:mef2
+ 18. Parameter Settings for User Entity Instance: mef3_vedacao:mef3
+ 19. Parameter Settings for User Entity Instance: mef4_controle_qualidade:mef4
+ 20. Port Connectivity Checks: "contadorDuzias:c_duzias"
+ 21. Port Connectivity Checks: "contadorGarrafas:c_garrafas"
+ 22. Port Connectivity Checks: "mef4_controle_qualidade:mef4"
+ 23. Port Connectivity Checks: "rolhasBcd:rolhas_disp_conv|decoder:dec_dz"
+ 24. Port Connectivity Checks: "registrador_rolhas:reg_rolhas"
+ 25. Port Connectivity Checks: "level_to_pulse_mealy:mef"
+ 26. Port Connectivity Checks: "DivisorFreq:div"
+ 27. Post-Synthesis Netlist Statistics for Top Partition
+ 28. Elapsed Time Per Partition
+ 29. Analysis & Synthesis Messages
+ 30. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Wed Dec 10 21:00:37 2025           ;
+; Quartus Prime Version              ; 24.1std.0 Build 1077 03/04/2025 SC Lite Edition ;
+; Revision Name                      ; zeuz                                            ;
+; Top-level Entity Name              ; sistema_vinhovasf_top                           ;
+; Family                             ; MAX 10                                          ;
+; Total logic elements               ; 125                                             ;
+;     Total combinational functions  ; 121                                             ;
+;     Dedicated logic registers      ; 62                                              ;
+; Total registers                    ; 62                                              ;
+; Total pins                         ; 41                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
+; UFM blocks                         ; 0                                               ;
+; ADC blocks                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                 ;
++------------------------------------------------------------------+-----------------------+--------------------+
+; Option                                                           ; Setting               ; Default Value      ;
++------------------------------------------------------------------+-----------------------+--------------------+
+; Device                                                           ; 10M50DAF484C7G        ;                    ;
+; Top-level entity name                                            ; sistema_vinhovasf_top ; zeuz               ;
+; Family name                                                      ; MAX 10                ; Cyclone V          ;
+; Use smart compilation                                            ; Off                   ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                    ; On                 ;
+; Enable compact report table                                      ; Off                   ; Off                ;
+; Restructure Multiplexers                                         ; Auto                  ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                   ; Off                ;
+; Preserve fewer node names                                        ; On                    ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable                ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001          ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993             ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto                  ; Auto               ;
+; Safe State Machine                                               ; Off                   ; Off                ;
+; Extract Verilog State Machines                                   ; On                    ; On                 ;
+; Extract VHDL State Machines                                      ; On                    ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                   ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000                  ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                   ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                    ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                    ; On                 ;
+; Parallel Synthesis                                               ; On                    ; On                 ;
+; DSP Block Balancing                                              ; Auto                  ; Auto               ;
+; NOT Gate Push-Back                                               ; On                    ; On                 ;
+; Power-Up Don't Care                                              ; On                    ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                   ; Off                ;
+; Remove Duplicate Registers                                       ; On                    ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                   ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                   ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                   ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                   ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                   ; Off                ;
+; Ignore SOFT Buffers                                              ; On                    ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                   ; Off                ;
+; Optimization Technique                                           ; Balanced              ; Balanced           ;
+; Carry Chain Length                                               ; 70                    ; 70                 ;
+; Auto Carry Chains                                                ; On                    ; On                 ;
+; Auto Open-Drain Pins                                             ; On                    ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                   ; Off                ;
+; Auto ROM Replacement                                             ; On                    ; On                 ;
+; Auto RAM Replacement                                             ; On                    ; On                 ;
+; Auto DSP Block Replacement                                       ; On                    ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto                  ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto                  ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                    ; On                 ;
+; Strict RAM Replacement                                           ; Off                   ; Off                ;
+; Allow Synchronous Control Signals                                ; On                    ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                   ; Off                ;
+; Auto RAM Block Balancing                                         ; On                    ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                   ; Off                ;
+; Auto Resource Sharing                                            ; Off                   ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                   ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                   ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                   ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                    ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                   ; Off                ;
+; Timing-Driven Synthesis                                          ; On                    ; On                 ;
+; Report Parameter Settings                                        ; On                    ; On                 ;
+; Report Source Assignments                                        ; On                    ; On                 ;
+; Report Connectivity Checks                                       ; On                    ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                   ; Off                ;
+; Synchronization Register Chain Length                            ; 2                     ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation    ; Normal compilation ;
+; HDL message level                                                ; Level2                ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                   ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000                  ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000                  ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                   ; 100                ;
+; Clock MUX Protection                                             ; On                    ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                   ; Off                ;
+; Block Design Naming                                              ; Auto                  ; Auto               ;
+; SDC constraint protection                                        ; Off                   ; Off                ;
+; Synthesis Effort                                                 ; Auto                  ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                    ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                   ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium                ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto                  ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                    ; On                 ;
++------------------------------------------------------------------+-----------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 12          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 12          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processors 3-12        ;   0.0%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                     ;
++----------------------------------+-----------------+------------------------+--------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type              ; File Name with Absolute Path                                       ; Library ;
++----------------------------------+-----------------+------------------------+--------------------------------------------------------------------+---------+
+; DFF_simples.v                    ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/DFF_simples.v             ;         ;
+; DivisorFreq.v                    ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/DivisorFreq.v             ;         ;
+; sistema_vinhovasf_top.v          ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v   ;         ;
+; DFF_simples_reset.v              ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/DFF_simples_reset.v       ;         ;
+; level_to_pulse_mealy.v           ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/level_to_pulse_mealy.v    ;         ;
+; mef1_coordenadora.v              ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef1_coordenadora.v       ;         ;
+; registrador_rolhas.v             ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v      ;         ;
+; mef2_enchimento.v                ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef2_enchimento.v         ;         ;
+; mef3_vedacao.v                   ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef3_vedacao.v            ;         ;
+; mef4_controle_qualidade.v        ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef4_controle_qualidade.v ;         ;
+; decoder.v                        ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/decoder.v                 ;         ;
+; rolhasBcd.v                      ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/rolhasBcd.v               ;         ;
+; contadorDuzias.v                 ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/contadorDuzias.v          ;         ;
+; contadorGarrafas.v               ; yes             ; User Verilog HDL File  ; C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/contadorGarrafas.v        ;         ;
++----------------------------------+-----------------+------------------------+--------------------------------------------------------------------+---------+
+
+
++----------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                                            ;
++---------------------------------------------+------------------------------------------+
+; Resource                                    ; Usage                                    ;
++---------------------------------------------+------------------------------------------+
+; Estimated Total logic elements              ; 125                                      ;
+;                                             ;                                          ;
+; Total combinational functions               ; 121                                      ;
+; Logic element usage by number of LUT inputs ;                                          ;
+;     -- 4 input functions                    ; 44                                       ;
+;     -- 3 input functions                    ; 27                                       ;
+;     -- <=2 input functions                  ; 50                                       ;
+;                                             ;                                          ;
+; Logic elements by mode                      ;                                          ;
+;     -- normal mode                          ; 103                                      ;
+;     -- arithmetic mode                      ; 18                                       ;
+;                                             ;                                          ;
+; Total registers                             ; 62                                       ;
+;     -- Dedicated logic registers            ; 62                                       ;
+;     -- I/O registers                        ; 0                                        ;
+;                                             ;                                          ;
+; I/O pins                                    ; 41                                       ;
+;                                             ;                                          ;
+; Embedded Multiplier 9-bit elements          ; 0                                        ;
+;                                             ;                                          ;
+; Maximum fan-out node                        ; DivisorFreq:div|DFF_simples_reset:ff19|Q ;
+; Maximum fan-out                             ; 44                                       ;
+; Total fan-out                               ; 582                                      ;
+; Average fan-out                             ; 2.20                                     ;
++---------------------------------------------+------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                         ;
++------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------+-------------------------+--------------+
+; Compilation Hierarchy Node         ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                      ; Entity Name             ; Library Name ;
++------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------+-------------------------+--------------+
+; |sistema_vinhovasf_top             ; 121 (5)             ; 62 (0)                    ; 0           ; 0          ; 0            ; 0       ; 0         ; 41   ; 0            ; 0          ; |sistema_vinhovasf_top                                                   ; sistema_vinhovasf_top   ; work         ;
+;    |DivisorFreq:div|               ; 20 (0)              ; 20 (0)                    ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div                                   ; DivisorFreq             ; work         ;
+;       |DFF_simples_reset:ff0|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff0             ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff10|     ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff10            ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff11|     ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff11            ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff12|     ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff12            ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff13|     ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff13            ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff14|     ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff14            ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff15|     ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff15            ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff16|     ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff16            ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff17|     ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff17            ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff18|     ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff18            ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff19|     ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff19            ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff1|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff1             ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff2|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff2             ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff3|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff3             ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff4|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff4             ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff5|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff5             ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff6|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff6             ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff7|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff7             ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff8|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff8             ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff9|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|DivisorFreq:div|DFF_simples_reset:ff9             ; DFF_simples_reset       ; work         ;
+;    |contadorDuzias:c_duzias|       ; 5 (1)               ; 4 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|contadorDuzias:c_duzias                           ; contadorDuzias          ; work         ;
+;       |DFF_simples_reset:ff0|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|contadorDuzias:c_duzias|DFF_simples_reset:ff0     ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff1|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|contadorDuzias:c_duzias|DFF_simples_reset:ff1     ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff2|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|contadorDuzias:c_duzias|DFF_simples_reset:ff2     ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff3|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|contadorDuzias:c_duzias|DFF_simples_reset:ff3     ; DFF_simples_reset       ; work         ;
+;    |contadorGarrafas:c_garrafas|   ; 7 (2)               ; 5 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|contadorGarrafas:c_garrafas                       ; contadorGarrafas        ; work         ;
+;       |DFF_simples_reset:ff0|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|contadorGarrafas:c_garrafas|DFF_simples_reset:ff0 ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff1|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|contadorGarrafas:c_garrafas|DFF_simples_reset:ff1 ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff2|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|contadorGarrafas:c_garrafas|DFF_simples_reset:ff2 ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff3|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|contadorGarrafas:c_garrafas|DFF_simples_reset:ff3 ; DFF_simples_reset       ; work         ;
+;       |DFF_simples_reset:ff4|      ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|contadorGarrafas:c_garrafas|DFF_simples_reset:ff4 ; DFF_simples_reset       ; work         ;
+;    |decoder:decoderDuzias|         ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|decoder:decoderDuzias                             ; decoder                 ; work         ;
+;    |level_to_pulse_mealy:mef|      ; 2 (1)               ; 1 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|level_to_pulse_mealy:mef                          ; level_to_pulse_mealy    ; work         ;
+;       |DFF_simples:comb_6|         ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|level_to_pulse_mealy:mef|DFF_simples:comb_6       ; DFF_simples             ; work         ;
+;    |mef1_coordenadora:mef1|        ; 8 (8)               ; 4 (4)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|mef1_coordenadora:mef1                            ; mef1_coordenadora       ; work         ;
+;    |mef2_enchimento:mef2|          ; 3 (3)               ; 3 (3)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|mef2_enchimento:mef2                              ; mef2_enchimento         ; work         ;
+;    |mef3_vedacao:mef3|             ; 4 (4)               ; 3 (3)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|mef3_vedacao:mef3                                 ; mef3_vedacao            ; work         ;
+;    |mef4_controle_qualidade:mef4|  ; 4 (4)               ; 4 (4)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|mef4_controle_qualidade:mef4                      ; mef4_controle_qualidade ; work         ;
+;    |registrador_rolhas:reg_rolhas| ; 39 (39)             ; 18 (18)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|registrador_rolhas:reg_rolhas                     ; registrador_rolhas      ; work         ;
+;    |rolhasBcd:rolhas_disp_conv|    ; 17 (5)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|rolhasBcd:rolhas_disp_conv                        ; rolhasBcd               ; work         ;
+;       |decoder:dec_dz|             ; 3 (3)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|rolhasBcd:rolhas_disp_conv|decoder:dec_dz         ; decoder                 ; work         ;
+;       |decoder:dec_uni|            ; 9 (9)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sistema_vinhovasf_top|rolhasBcd:rolhas_disp_conv|decoder:dec_uni        ; decoder                 ; work         ;
++------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------+-------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |sistema_vinhovasf_top|mef4_controle_qualidade:mef4|estado_atual                                                         ;
++------------------------------+--------------------------+-----------------------------+------------------------------+-------------------+
+; Name                         ; estado_atual.FINALIZANDO ; estado_atual.VERIFICANDO_CQ ; estado_atual.MOVENDO_PARA_CQ ; estado_atual.IDLE ;
++------------------------------+--------------------------+-----------------------------+------------------------------+-------------------+
+; estado_atual.IDLE            ; 0                        ; 0                           ; 0                            ; 0                 ;
+; estado_atual.MOVENDO_PARA_CQ ; 0                        ; 0                           ; 1                            ; 1                 ;
+; estado_atual.VERIFICANDO_CQ  ; 0                        ; 1                           ; 0                            ; 1                 ;
+; estado_atual.FINALIZANDO     ; 1                        ; 0                           ; 0                            ; 1                 ;
++------------------------------+--------------------------+-----------------------------+------------------------------+-------------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------------------+
+; State Machine - |sistema_vinhovasf_top|mef3_vedacao:mef3|estado_atual                    ;
++-----------------------+-------------------+-----------------------+----------------------+
+; Name                  ; estado_atual.IDLE ; estado_atual.COMPLETO ; estado_atual.VEDANDO ;
++-----------------------+-------------------+-----------------------+----------------------+
+; estado_atual.IDLE     ; 0                 ; 0                     ; 0                    ;
+; estado_atual.VEDANDO  ; 1                 ; 0                     ; 1                    ;
+; estado_atual.COMPLETO ; 1                 ; 1                     ; 0                    ;
++-----------------------+-------------------+-----------------------+----------------------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------------------+
+; State Machine - |sistema_vinhovasf_top|mef2_enchimento:mef2|estado_atual                  ;
++-----------------------+-------------------+-----------------------+-----------------------+
+; Name                  ; estado_atual.IDLE ; estado_atual.COMPLETO ; estado_atual.ENCHENDO ;
++-----------------------+-------------------+-----------------------+-----------------------+
+; estado_atual.IDLE     ; 0                 ; 0                     ; 0                     ;
+; estado_atual.ENCHENDO ; 1                 ; 0                     ; 1                     ;
+; estado_atual.COMPLETO ; 1                 ; 1                     ; 0                     ;
++-----------------------+-------------------+-----------------------+-----------------------+
+
+
+Encoding Type:  One-Hot
++-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |sistema_vinhovasf_top|mef1_coordenadora:mef1|estado_atual                                                                                  ;
++----------------------------------+---------------------------------+----------------------------------+---------------------------------+-------------------+
+; Name                             ; estado_atual.CONTROLE_QUALIDADE ; estado_atual.PROCESSANDO_GARRAFA ; estado_atual.AGUARDANDO_GARRAFA ; estado_atual.IDLE ;
++----------------------------------+---------------------------------+----------------------------------+---------------------------------+-------------------+
+; estado_atual.IDLE                ; 0                               ; 0                                ; 0                               ; 0                 ;
+; estado_atual.AGUARDANDO_GARRAFA  ; 0                               ; 0                                ; 1                               ; 1                 ;
+; estado_atual.PROCESSANDO_GARRAFA ; 0                               ; 1                                ; 0                               ; 1                 ;
+; estado_atual.CONTROLE_QUALIDADE  ; 1                               ; 0                                ; 0                               ; 1                 ;
++----------------------------------+---------------------------------+----------------------------------+---------------------------------+-------------------+
+
+
++------------------------------------------------------------------+
+; Registers Removed During Synthesis                               ;
++---------------------------------------------+--------------------+
+; Register name                               ; Reason for Removal ;
++---------------------------------------------+--------------------+
+; mef4_controle_qualidade:mef4|estado_atual~4 ; Lost fanout        ;
+; mef4_controle_qualidade:mef4|estado_atual~5 ; Lost fanout        ;
+; mef1_coordenadora:mef1|estado_atual~4       ; Lost fanout        ;
+; mef1_coordenadora:mef1|estado_atual~5       ; Lost fanout        ;
+; Total Number of Removed Registers = 4       ;                    ;
++---------------------------------------------+--------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 62    ;
+; Number of registers using Synchronous Clear  ; 9     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 41    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 6     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-----------------------------------------------------------------+
+; Inverted Register Statistics                                    ;
++-------------------------------------------------------+---------+
+; Inverted Register                                     ; Fan out ;
++-------------------------------------------------------+---------+
+; registrador_rolhas:reg_rolhas|contador_dispensador[0] ; 12      ;
+; registrador_rolhas:reg_rolhas|contador_dispensador[3] ; 14      ;
+; registrador_rolhas:reg_rolhas|contador_dispensador[2] ; 14      ;
+; registrador_rolhas:reg_rolhas|contador_dispensador[1] ; 13      ;
+; registrador_rolhas:reg_rolhas|contador_armazem[3]     ; 2       ;
+; registrador_rolhas:reg_rolhas|contador_armazem[2]     ; 2       ;
+; registrador_rolhas:reg_rolhas|contador_armazem[1]     ; 2       ;
+; registrador_rolhas:reg_rolhas|contador_armazem[0]     ; 3       ;
+; registrador_rolhas:reg_rolhas|contador_armazem[4]     ; 2       ;
+; Total number of inverted registers = 9                ;         ;
++-------------------------------------------------------+---------+
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: registrador_rolhas:reg_rolhas ;
++---------------------+---------+--------------------------------------------+
+; Parameter Name      ; Value   ; Type                                       ;
++---------------------+---------+--------------------------------------------+
+; ARMAZEM_INICIAL     ; 0011111 ; Unsigned Binary                            ;
+; DISPENSADOR_INICIAL ; 0001111 ; Unsigned Binary                            ;
++---------------------+---------+--------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mef1_coordenadora:mef1 ;
++---------------------+-------+---------------------------------------+
+; Parameter Name      ; Value ; Type                                  ;
++---------------------+-------+---------------------------------------+
+; IDLE                ; 00    ; Unsigned Binary                       ;
+; AGUARDANDO_GARRAFA  ; 01    ; Unsigned Binary                       ;
+; PROCESSANDO_GARRAFA ; 10    ; Unsigned Binary                       ;
+; CONTROLE_QUALIDADE  ; 11    ; Unsigned Binary                       ;
++---------------------+-------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mef2_enchimento:mef2 ;
++----------------+-------+------------------------------------------+
+; Parameter Name ; Value ; Type                                     ;
++----------------+-------+------------------------------------------+
+; IDLE           ; 00    ; Unsigned Binary                          ;
+; ENCHENDO       ; 01    ; Unsigned Binary                          ;
+; COMPLETO       ; 10    ; Unsigned Binary                          ;
++----------------+-------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mef3_vedacao:mef3 ;
++----------------+-------+---------------------------------------+
+; Parameter Name ; Value ; Type                                  ;
++----------------+-------+---------------------------------------+
+; IDLE           ; 00    ; Unsigned Binary                       ;
+; VEDANDO        ; 01    ; Unsigned Binary                       ;
+; COMPLETO       ; 10    ; Unsigned Binary                       ;
++----------------+-------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: mef4_controle_qualidade:mef4 ;
++-----------------+-------+-------------------------------------------------+
+; Parameter Name  ; Value ; Type                                            ;
++-----------------+-------+-------------------------------------------------+
+; IDLE            ; 00    ; Unsigned Binary                                 ;
+; MOVENDO_PARA_CQ ; 01    ; Unsigned Binary                                 ;
+; VERIFICANDO_CQ  ; 10    ; Unsigned Binary                                 ;
+; FINALIZANDO     ; 11    ; Unsigned Binary                                 ;
++-----------------+-------+-------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "contadorDuzias:c_duzias"                                                                 ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port      ; Type   ; Severity ; Details                                                                             ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+; carry_out ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "contadorGarrafas:c_garrafas"                                                        ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Q    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "mef4_controle_qualidade:mef4"                                                               ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port         ; Type   ; Severity ; Details                                                                             ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+; led_descarte ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------+
+; Port Connectivity Checks: "rolhasBcd:rolhas_disp_conv|decoder:dec_dz" ;
++---------+-------+----------+------------------------------------------+
+; Port    ; Type  ; Severity ; Details                                  ;
++---------+-------+----------+------------------------------------------+
+; S[3..2] ; Input ; Info     ; Stuck at GND                             ;
++---------+-------+----------+------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "registrador_rolhas:reg_rolhas"                                                                            ;
++----------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port                       ; Type   ; Severity ; Details                                                                             ;
++----------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; contador_armazem           ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; contador_dispensador[6..5] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------------------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; Port Connectivity Checks: "level_to_pulse_mealy:mef" ;
++-------+-------+----------+---------------------------+
+; Port  ; Type  ; Severity ; Details                   ;
++-------+-------+----------+---------------------------+
+; reset ; Input ; Info     ; Stuck at GND              ;
++-------+-------+----------+---------------------------+
+
+
++---------------------------------------------+
+; Port Connectivity Checks: "DivisorFreq:div" ;
++-------+-------+----------+------------------+
+; Port  ; Type  ; Severity ; Details          ;
++-------+-------+----------+------------------+
+; reset ; Input ; Info     ; Stuck at GND     ;
++-------+-------+----------+------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 41                          ;
+; cycloneiii_ff         ; 62                          ;
+;     CLR               ; 26                          ;
+;     CLR SCLR          ; 9                           ;
+;     ENA CLR           ; 6                           ;
+;     plain             ; 21                          ;
+; cycloneiii_lcell_comb ; 128                         ;
+;     arith             ; 18                          ;
+;         2 data inputs ; 10                          ;
+;         3 data inputs ; 8                           ;
+;     normal            ; 110                         ;
+;         0 data inputs ; 1                           ;
+;         1 data inputs ; 35                          ;
+;         2 data inputs ; 11                          ;
+;         3 data inputs ; 19                          ;
+;         4 data inputs ; 44                          ;
+;                       ;                             ;
+; Max LUT depth         ; 7.20                        ;
+; Average LUT depth     ; 2.82                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+    Info: Processing started: Wed Dec 10 21:00:30 2025
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off zeuz -c zeuz
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file dff_simples.v
+    Info (12023): Found entity 1: DFF_simples File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/DFF_simples.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file divisorfreq.v
+    Info (12023): Found entity 1: DivisorFreq File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/DivisorFreq.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file sistema_vinhovasf_top.v
+    Info (12023): Found entity 1: sistema_vinhovasf_top File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file divisorfreq_test.v
+    Info (12023): Found entity 1: DivisorFreq_TEST File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/DivisorFreq_TEST.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file dff_simples_reset.v
+    Info (12023): Found entity 1: DFF_simples_reset File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/DFF_simples_reset.v Line: 8
+Info (12021): Found 1 design units, including 1 entities, in source file level_to_pulse_mealy.v
+    Info (12023): Found entity 1: level_to_pulse_mealy File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/level_to_pulse_mealy.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file mef1_coordenadora.v
+    Info (12023): Found entity 1: mef1_coordenadora File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef1_coordenadora.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file registrador_rolhas.v
+    Info (12023): Found entity 1: registrador_rolhas File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file mef2_enchimento.v
+    Info (12023): Found entity 1: mef2_enchimento File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef2_enchimento.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file mef3_vedacao.v
+    Info (12023): Found entity 1: mef3_vedacao File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef3_vedacao.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file mef4_controle_qualidade.v
+    Info (12023): Found entity 1: mef4_controle_qualidade File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef4_controle_qualidade.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file decoder.v
+    Info (12023): Found entity 1: decoder File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/decoder.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file rolhasbcd.v
+    Info (12023): Found entity 1: rolhasBcd File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/rolhasBcd.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file contadorduzias.v
+    Info (12023): Found entity 1: contadorDuzias File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/contadorDuzias.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file contadorgarrafas.v
+    Info (12023): Found entity 1: contadorGarrafas File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/contadorGarrafas.v Line: 1
+Warning (10236): Verilog HDL Implicit Net warning at level_to_pulse_mealy.v(8): created implicit net for "d" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/level_to_pulse_mealy.v Line: 8
+Warning (10236): Verilog HDL Implicit Net warning at level_to_pulse_mealy.v(11): created implicit net for "q1" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/level_to_pulse_mealy.v Line: 11
+Warning (10236): Verilog HDL Implicit Net warning at rolhasBcd.v(69): created implicit net for "t44" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/rolhasBcd.v Line: 69
+Critical Warning (10846): Verilog HDL Instantiation warning at level_to_pulse_mealy.v(12): instance has no name File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/level_to_pulse_mealy.v Line: 12
+Info (12127): Elaborating entity "sistema_vinhovasf_top" for the top level hierarchy
+Warning (10036): Verilog HDL or VHDL warning at sistema_vinhovasf_top.v(97): object "reset0" assigned a value but never read File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 97
+Info (12128): Elaborating entity "DivisorFreq" for hierarchy "DivisorFreq:div" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 27
+Info (12128): Elaborating entity "DFF_simples_reset" for hierarchy "DivisorFreq:div|DFF_simples_reset:ff0" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/DivisorFreq.v Line: 9
+Info (12128): Elaborating entity "level_to_pulse_mealy" for hierarchy "level_to_pulse_mealy:mef" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 39
+Info (12128): Elaborating entity "DFF_simples" for hierarchy "level_to_pulse_mealy:mef|DFF_simples:comb_6" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/level_to_pulse_mealy.v Line: 12
+Info (12128): Elaborating entity "registrador_rolhas" for hierarchy "registrador_rolhas:reg_rolhas" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 86
+Warning (10230): Verilog HDL assignment warning at registrador_rolhas.v(49): truncated value with size 32 to match size of target (7) File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 49
+Warning (10230): Verilog HDL assignment warning at registrador_rolhas.v(51): truncated value with size 32 to match size of target (7) File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 51
+Warning (10230): Verilog HDL assignment warning at registrador_rolhas.v(55): truncated value with size 32 to match size of target (7) File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 55
+Warning (10230): Verilog HDL assignment warning at registrador_rolhas.v(56): truncated value with size 32 to match size of target (7) File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 56
+Info (12128): Elaborating entity "rolhasBcd" for hierarchy "rolhasBcd:rolhas_disp_conv" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 95
+Info (12128): Elaborating entity "decoder" for hierarchy "rolhasBcd:rolhas_disp_conv|decoder:dec_uni" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/rolhasBcd.v Line: 59
+Info (12128): Elaborating entity "mef1_coordenadora" for hierarchy "mef1_coordenadora:mef1" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 114
+Warning (10270): Verilog HDL Case Statement warning at mef1_coordenadora.v(78): incomplete case statement has no default case item File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef1_coordenadora.v Line: 78
+Info (10264): Verilog HDL Case Statement information at mef1_coordenadora.v(78): all case item expressions in this case statement are onehot File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef1_coordenadora.v Line: 78
+Info (12128): Elaborating entity "mef2_enchimento" for hierarchy "mef2_enchimento:mef2" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 127
+Warning (10270): Verilog HDL Case Statement warning at mef2_enchimento.v(62): incomplete case statement has no default case item File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef2_enchimento.v Line: 62
+Info (10264): Verilog HDL Case Statement information at mef2_enchimento.v(62): all case item expressions in this case statement are onehot File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef2_enchimento.v Line: 62
+Info (12128): Elaborating entity "mef3_vedacao" for hierarchy "mef3_vedacao:mef3" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 139
+Warning (10270): Verilog HDL Case Statement warning at mef3_vedacao.v(64): incomplete case statement has no default case item File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef3_vedacao.v Line: 64
+Info (10264): Verilog HDL Case Statement information at mef3_vedacao.v(64): all case item expressions in this case statement are onehot File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef3_vedacao.v Line: 64
+Info (12128): Elaborating entity "mef4_controle_qualidade" for hierarchy "mef4_controle_qualidade:mef4" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 151
+Warning (10270): Verilog HDL Case Statement warning at mef4_controle_qualidade.v(74): incomplete case statement has no default case item File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef4_controle_qualidade.v Line: 74
+Info (10264): Verilog HDL Case Statement information at mef4_controle_qualidade.v(74): all case item expressions in this case statement are onehot File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/mef4_controle_qualidade.v Line: 74
+Info (12128): Elaborating entity "contadorGarrafas" for hierarchy "contadorGarrafas:c_garrafas" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 167
+Warning (10230): Verilog HDL assignment warning at contadorGarrafas.v(21): truncated value with size 32 to match size of target (5) File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/contadorGarrafas.v Line: 21
+Info (12128): Elaborating entity "contadorDuzias" for hierarchy "contadorDuzias:c_duzias" File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 176
+Warning (10230): Verilog HDL assignment warning at contadorDuzias.v(19): truncated value with size 32 to match size of target (4) File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/contadorDuzias.v Line: 19
+Info (13000): Registers with preset signals will power-up high File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 67
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "segments_dispensador_dezena[1]" is stuck at GND File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/sistema_vinhovasf_top.v Line: 15
+Info (286030): Timing-Driven Synthesis is running
+Critical Warning (18061): Ignored Power-Up Level option on the following registers
+    Critical Warning (18010): Register registrador_rolhas:reg_rolhas|contador_dispensador[0] will power up to High File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 67
+    Critical Warning (18010): Register registrador_rolhas:reg_rolhas|contador_dispensador[1] will power up to High File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 67
+    Critical Warning (18010): Register registrador_rolhas:reg_rolhas|contador_dispensador[3] will power up to High File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 67
+    Critical Warning (18010): Register registrador_rolhas:reg_rolhas|contador_dispensador[2] will power up to High File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 67
+    Critical Warning (18010): Register registrador_rolhas:reg_rolhas|contador_armazem[4] will power up to High File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 67
+    Critical Warning (18010): Register registrador_rolhas:reg_rolhas|contador_armazem[3] will power up to High File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 67
+    Critical Warning (18010): Register registrador_rolhas:reg_rolhas|contador_armazem[2] will power up to High File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 67
+    Critical Warning (18010): Register registrador_rolhas:reg_rolhas|contador_armazem[1] will power up to High File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 67
+    Critical Warning (18010): Register registrador_rolhas:reg_rolhas|contador_armazem[0] will power up to High File: C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/registrador_rolhas.v Line: 67
+Info (17049): 4 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/output_files/zeuz.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 170 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 7 input pins
+    Info (21059): Implemented 34 output pins
+    Info (21061): Implemented 129 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 28 warnings
+    Info: Peak virtual memory: 4842 megabytes
+    Info: Processing ended: Wed Dec 10 21:00:37 2025
+    Info: Elapsed time: 00:00:07
+    Info: Total CPU time (on all processors): 00:00:07
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/Users/Luan/Documents/PBL 3 VINHOS/pbl/output_files/zeuz.map.smsg.
+
+

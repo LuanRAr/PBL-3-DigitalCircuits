@@ -1,0 +1,1288 @@
+Timing Analyzer report for zeuz
+Wed Dec 10 21:00:51 2025
+Quartus Prime Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow 1200mV 85C Model Fmax Summary
+  6. Slow 1200mV 85C Model Setup Summary
+  7. Slow 1200mV 85C Model Hold Summary
+  8. Slow 1200mV 85C Model Recovery Summary
+  9. Slow 1200mV 85C Model Removal Summary
+ 10. Slow 1200mV 85C Model Minimum Pulse Width Summary
+ 11. Slow 1200mV 85C Model Metastability Summary
+ 12. Slow 1200mV 0C Model Fmax Summary
+ 13. Slow 1200mV 0C Model Setup Summary
+ 14. Slow 1200mV 0C Model Hold Summary
+ 15. Slow 1200mV 0C Model Recovery Summary
+ 16. Slow 1200mV 0C Model Removal Summary
+ 17. Slow 1200mV 0C Model Minimum Pulse Width Summary
+ 18. Slow 1200mV 0C Model Metastability Summary
+ 19. Fast 1200mV 0C Model Setup Summary
+ 20. Fast 1200mV 0C Model Hold Summary
+ 21. Fast 1200mV 0C Model Recovery Summary
+ 22. Fast 1200mV 0C Model Removal Summary
+ 23. Fast 1200mV 0C Model Minimum Pulse Width Summary
+ 24. Fast 1200mV 0C Model Metastability Summary
+ 25. Multicorner Timing Analysis Summary
+ 26. Board Trace Model Assignments
+ 27. Input Transition Times
+ 28. Signal Integrity Metrics (Slow 1200mv 0c Model)
+ 29. Signal Integrity Metrics (Slow 1200mv 85c Model)
+ 30. Signal Integrity Metrics (Fast 1200mv 0c Model)
+ 31. Setup Transfers
+ 32. Hold Transfers
+ 33. Recovery Transfers
+ 34. Removal Transfers
+ 35. Report TCCS
+ 36. Report RSKM
+ 37. Unconstrained Paths Summary
+ 38. Clock Status Summary
+ 39. Unconstrained Input Ports
+ 40. Unconstrained Output Ports
+ 41. Unconstrained Input Ports
+ 42. Unconstrained Output Ports
+ 43. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++---------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                         ;
++-----------------------+---------------------------------------------------------+
+; Quartus Prime Version ; Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition ;
+; Timing Analyzer       ; Legacy Timing Analyzer                                  ;
+; Revision Name         ; zeuz                                                    ;
+; Device Family         ; MAX 10                                                  ;
+; Device Name           ; 10M50DAF484C7G                                          ;
+; Timing Models         ; Final                                                   ;
+; Delay Model           ; Combined                                                ;
+; Rise/Fall Delays      ; Enabled                                                 ;
++-----------------------+---------------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 12          ;
+;                            ;             ;
+; Average used               ; 1.10        ;
+; Maximum used               ; 12          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.9%      ;
+;     Processors 3-12        ;   0.9%      ;
++----------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                                                                                             ;
++------------------------------------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+----------------------------------------------+
+; Clock Name                               ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets                                      ;
++------------------------------------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+----------------------------------------------+
+; CLOCK_50                                 ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { CLOCK_50 }                                 ;
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff0|Q }  ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff1|Q }  ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff2|Q }  ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff3|Q }  ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff4|Q }  ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff5|Q }  ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff6|Q }  ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff7|Q }  ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff8|Q }  ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff9|Q }  ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff10|Q } ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff11|Q } ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff12|Q } ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff13|Q } ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff14|Q } ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff15|Q } ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff16|Q } ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff17|Q } ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff18|Q } ;
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { DivisorFreq:div|DFF_simples_reset:ff19|Q } ;
++------------------------------------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+----------------------------------------------+
+
+
++--------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Fmax Summary                                             ;
++------------+-----------------+------------------------------------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name                               ; Note ;
++------------+-----------------+------------------------------------------+------+
+; 190.99 MHz ; 190.99 MHz      ; DivisorFreq:div|DFF_simples_reset:ff19|Q ;      ;
++------------+-----------------+------------------------------------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++-------------------------------------------------------------------+
+; Slow 1200mV 85C Model Setup Summary                               ;
++------------------------------------------+--------+---------------+
+; Clock                                    ; Slack  ; End Point TNS ;
++------------------------------------------+--------+---------------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; -4.236 ; -86.248       ;
+; CLOCK_50                                 ; -0.753 ; -0.753        ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; -0.634 ; -0.634        ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; -0.628 ; -0.628        ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; -0.627 ; -0.627        ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; -0.625 ; -0.625        ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; -0.603 ; -0.603        ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; -0.602 ; -0.602        ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; -0.601 ; -0.601        ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; -0.594 ; -0.594        ;
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; -0.521 ; -0.521        ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; -0.495 ; -0.495        ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; -0.495 ; -0.495        ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; -0.481 ; -0.481        ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; -0.472 ; -0.472        ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; -0.451 ; -0.451        ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; -0.451 ; -0.451        ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; -0.428 ; -0.428        ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; -0.363 ; -0.363        ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; -0.354 ; -0.354        ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; -0.299 ; -0.299        ;
++------------------------------------------+--------+---------------+
+
+
++------------------------------------------------------------------+
+; Slow 1200mV 85C Model Hold Summary                               ;
++------------------------------------------+-------+---------------+
+; Clock                                    ; Slack ; End Point TNS ;
++------------------------------------------+-------+---------------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; 0.330 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; 0.437 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; 0.450 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; 0.453 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; 0.477 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; 0.481 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; 0.498 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; 0.498 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; 0.499 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; 0.514 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; 0.527 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; 0.587 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; 0.597 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; 0.598 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; 0.599 ; 0.000         ;
+; CLOCK_50                                 ; 0.605 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; 0.607 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; 0.628 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; 0.631 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; 0.632 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; 0.781 ; 0.000         ;
++------------------------------------------+-------+---------------+
+
+
++-------------------------------------------------------------------+
+; Slow 1200mV 85C Model Recovery Summary                            ;
++------------------------------------------+--------+---------------+
+; Clock                                    ; Slack  ; End Point TNS ;
++------------------------------------------+--------+---------------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; -1.188 ; -29.273       ;
++------------------------------------------+--------+---------------+
+
+
++------------------------------------------------------------------+
+; Slow 1200mV 85C Model Removal Summary                            ;
++------------------------------------------+-------+---------------+
+; Clock                                    ; Slack ; End Point TNS ;
++------------------------------------------+-------+---------------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; 1.024 ; 0.000         ;
++------------------------------------------+-------+---------------+
+
+
++-------------------------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width Summary                 ;
++------------------------------------------+--------+---------------+
+; Clock                                    ; Slack  ; End Point TNS ;
++------------------------------------------+--------+---------------+
+; CLOCK_50                                 ; -3.000 ; -4.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; -1.403 ; -58.926       ;
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; -1.403 ; -1.403        ;
++------------------------------------------+--------+---------------+
+
+
+-----------------------------------------------
+; Slow 1200mV 85C Model Metastability Summary ;
+-----------------------------------------------
+Design MTBF is not calculated because the design doesn't meet its timing requirements.
+
+
+
++--------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Fmax Summary                                              ;
++------------+-----------------+------------------------------------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name                               ; Note ;
++------------+-----------------+------------------------------------------+------+
+; 208.86 MHz ; 208.86 MHz      ; DivisorFreq:div|DFF_simples_reset:ff19|Q ;      ;
++------------+-----------------+------------------------------------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++-------------------------------------------------------------------+
+; Slow 1200mV 0C Model Setup Summary                                ;
++------------------------------------------+--------+---------------+
+; Clock                                    ; Slack  ; End Point TNS ;
++------------------------------------------+--------+---------------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; -3.788 ; -75.972       ;
+; CLOCK_50                                 ; -0.574 ; -0.574        ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; -0.542 ; -0.542        ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; -0.540 ; -0.540        ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; -0.538 ; -0.538        ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; -0.529 ; -0.529        ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; -0.516 ; -0.516        ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; -0.515 ; -0.515        ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; -0.514 ; -0.514        ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; -0.507 ; -0.507        ;
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; -0.434 ; -0.434        ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; -0.409 ; -0.409        ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; -0.409 ; -0.409        ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; -0.396 ; -0.396        ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; -0.386 ; -0.386        ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; -0.378 ; -0.378        ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; -0.374 ; -0.374        ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; -0.347 ; -0.347        ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; -0.288 ; -0.288        ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; -0.268 ; -0.268        ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; -0.220 ; -0.220        ;
++------------------------------------------+--------+---------------+
+
+
++------------------------------------------------------------------+
+; Slow 1200mV 0C Model Hold Summary                                ;
++------------------------------------------+-------+---------------+
+; Clock                                    ; Slack ; End Point TNS ;
++------------------------------------------+-------+---------------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; 0.295 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; 0.390 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; 0.395 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; 0.413 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; 0.421 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; 0.434 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; 0.436 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; 0.445 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; 0.445 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; 0.453 ; 0.000         ;
+; CLOCK_50                                 ; 0.469 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; 0.474 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; 0.531 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; 0.543 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; 0.545 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; 0.546 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; 0.550 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; 0.576 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; 0.579 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; 0.581 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; 0.700 ; 0.000         ;
++------------------------------------------+-------+---------------+
+
+
++-------------------------------------------------------------------+
+; Slow 1200mV 0C Model Recovery Summary                             ;
++------------------------------------------+--------+---------------+
+; Clock                                    ; Slack  ; End Point TNS ;
++------------------------------------------+--------+---------------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; -1.024 ; -24.309       ;
++------------------------------------------+--------+---------------+
+
+
++------------------------------------------------------------------+
+; Slow 1200mV 0C Model Removal Summary                             ;
++------------------------------------------+-------+---------------+
+; Clock                                    ; Slack ; End Point TNS ;
++------------------------------------------+-------+---------------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; 0.930 ; 0.000         ;
++------------------------------------------+-------+---------------+
+
+
++-------------------------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width Summary                  ;
++------------------------------------------+--------+---------------+
+; Clock                                    ; Slack  ; End Point TNS ;
++------------------------------------------+--------+---------------+
+; CLOCK_50                                 ; -3.000 ; -4.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; -1.403 ; -58.926       ;
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; -1.403 ; -1.403        ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; -1.403 ; -1.403        ;
++------------------------------------------+--------+---------------+
+
+
+----------------------------------------------
+; Slow 1200mV 0C Model Metastability Summary ;
+----------------------------------------------
+Design MTBF is not calculated because the design doesn't meet its timing requirements.
+
+
+
++-------------------------------------------------------------------+
+; Fast 1200mV 0C Model Setup Summary                                ;
++------------------------------------------+--------+---------------+
+; Clock                                    ; Slack  ; End Point TNS ;
++------------------------------------------+--------+---------------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; -1.166 ; -18.183       ;
+; CLOCK_50                                 ; -0.154 ; -0.154        ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; 0.073  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; 0.074  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; 0.077  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; 0.079  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; 0.085  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; 0.086  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; 0.086  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; 0.090  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; 0.107  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; 0.127  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; 0.127  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; 0.131  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; 0.145  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; 0.154  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; 0.156  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; 0.159  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; 0.184  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; 0.185  ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; 0.203  ; 0.000         ;
++------------------------------------------+--------+---------------+
+
+
++------------------------------------------------------------------+
+; Fast 1200mV 0C Model Hold Summary                                ;
++------------------------------------------+-------+---------------+
+; Clock                                    ; Slack ; End Point TNS ;
++------------------------------------------+-------+---------------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; 0.145 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; 0.154 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; 0.155 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; 0.165 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; 0.169 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; 0.171 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; 0.171 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; 0.174 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; 0.174 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; 0.178 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; 0.184 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; 0.206 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; 0.213 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; 0.213 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; 0.213 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; 0.218 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; 0.223 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; 0.226 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; 0.227 ; 0.000         ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; 0.286 ; 0.000         ;
+; CLOCK_50                                 ; 0.363 ; 0.000         ;
++------------------------------------------+-------+---------------+
+
+
++------------------------------------------------------------------+
+; Fast 1200mV 0C Model Recovery Summary                            ;
++------------------------------------------+-------+---------------+
+; Clock                                    ; Slack ; End Point TNS ;
++------------------------------------------+-------+---------------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; 0.046 ; 0.000         ;
++------------------------------------------+-------+---------------+
+
+
++------------------------------------------------------------------+
+; Fast 1200mV 0C Model Removal Summary                             ;
++------------------------------------------+-------+---------------+
+; Clock                                    ; Slack ; End Point TNS ;
++------------------------------------------+-------+---------------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; 0.462 ; 0.000         ;
++------------------------------------------+-------+---------------+
+
+
++-------------------------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width Summary                  ;
++------------------------------------------+--------+---------------+
+; Clock                                    ; Slack  ; End Point TNS ;
++------------------------------------------+--------+---------------+
+; CLOCK_50                                 ; -3.000 ; -4.056        ;
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; -1.000 ; -42.000       ;
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; -1.000 ; -1.000        ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; -1.000 ; -1.000        ;
++------------------------------------------+--------+---------------+
+
+
+----------------------------------------------
+; Fast 1200mV 0C Model Metastability Summary ;
+----------------------------------------------
+Design MTBF is not calculated because the design doesn't meet its timing requirements.
+
+
+
++--------------------------------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                                                    ;
++-------------------------------------------+---------+-------+----------+---------+---------------------+
+; Clock                                     ; Setup   ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++-------------------------------------------+---------+-------+----------+---------+---------------------+
+; Worst-case Slack                          ; -4.236  ; 0.145 ; -1.188   ; 0.462   ; -3.000              ;
+;  CLOCK_50                                 ; -0.753  ; 0.363 ; N/A      ; N/A     ; -3.000              ;
+;  DivisorFreq:div|DFF_simples_reset:ff0|Q  ; -0.521  ; 0.218 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff10|Q ; -0.451  ; 0.184 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff11|Q ; -0.481  ; 0.171 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff12|Q ; -0.627  ; 0.227 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff13|Q ; -0.495  ; 0.174 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff14|Q ; -0.601  ; 0.213 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff15|Q ; -0.299  ; 0.155 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff16|Q ; -0.625  ; 0.223 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff17|Q ; -0.495  ; 0.174 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff18|Q ; -0.354  ; 0.165 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff19|Q ; -4.236  ; 0.145 ; -1.188   ; 0.462   ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff1|Q  ; -0.451  ; 0.154 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff2|Q  ; -0.594  ; 0.206 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff3|Q  ; -0.634  ; 0.286 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff4|Q  ; -0.603  ; 0.213 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff5|Q  ; -0.472  ; 0.178 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff6|Q  ; -0.602  ; 0.213 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff7|Q  ; -0.363  ; 0.169 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff8|Q  ; -0.628  ; 0.226 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff9|Q  ; -0.428  ; 0.171 ; N/A      ; N/A     ; -1.403              ;
+; Design-wide TNS                           ; -96.725 ; 0.0   ; -29.273  ; 0.0     ; -89.986             ;
+;  CLOCK_50                                 ; -0.753  ; 0.000 ; N/A      ; N/A     ; -4.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff0|Q  ; -0.521  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff10|Q ; -0.451  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff11|Q ; -0.481  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff12|Q ; -0.627  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff13|Q ; -0.495  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff14|Q ; -0.601  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff15|Q ; -0.299  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff16|Q ; -0.625  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff17|Q ; -0.495  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff18|Q ; -0.354  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff19|Q ; -86.248 ; 0.000 ; -29.273  ; 0.000   ; -58.926             ;
+;  DivisorFreq:div|DFF_simples_reset:ff1|Q  ; -0.451  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff2|Q  ; -0.594  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff3|Q  ; -0.634  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff4|Q  ; -0.603  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff5|Q  ; -0.472  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff6|Q  ; -0.602  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff7|Q  ; -0.363  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff8|Q  ; -0.628  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
+;  DivisorFreq:div|DFF_simples_reset:ff9|Q  ; -0.428  ; 0.000 ; N/A      ; N/A     ; -1.403              ;
++-------------------------------------------+---------+-------+----------+---------+---------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                                                      ;
++---------------------------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin                             ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++---------------------------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; LED_Pulse                       ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LED_Div                         ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; iniciar_vedacao_debug           ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[0]                         ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[1]                         ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[2]                         ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[3]                         ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[4]                         ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[5]                         ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[6]                         ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[7]                         ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[8]                         ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[9]                         ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_unidade[0] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_unidade[1] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_unidade[2] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_unidade[3] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_unidade[4] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_unidade[5] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_unidade[6] ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_dezena[0]  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_dezena[1]  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_dezena[2]  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_dezena[3]  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_dezena[4]  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_dezena[5]  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_dispensador_dezena[6]  ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_duzias_unidade[0]      ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_duzias_unidade[1]      ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_duzias_unidade[2]      ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_duzias_unidade[3]      ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_duzias_unidade[4]      ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_duzias_unidade[5]      ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; segments_duzias_unidade[6]      ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_TDO~                    ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
++---------------------------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++---------------------------------------------------------------------------------+
+; Input Transition Times                                                          ;
++---------------------+-----------------------+-----------------+-----------------+
+; Pin                 ; I/O Standard          ; 10-90 Rise Time ; 90-10 Fall Time ;
++---------------------+-----------------------+-----------------+-----------------+
+; entrada             ; 2.5 V                 ; 2000 ps         ; 2000 ps         ;
+; sensor_cq           ; 2.5 V                 ; 2000 ps         ; 2000 ps         ;
+; sensor_garrafa      ; 2.5 V                 ; 2000 ps         ; 2000 ps         ;
+; reset               ; 2.5 V                 ; 2000 ps         ; 2000 ps         ;
+; sensor_nivel        ; 2.5 V                 ; 2000 ps         ; 2000 ps         ;
+; adicionar_rolha     ; 2.5 V                 ; 2000 ps         ; 2000 ps         ;
+; CLOCK_50            ; 2.5 V                 ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_TMS~        ; 2.5 V Schmitt Trigger ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_TCK~        ; 2.5 V Schmitt Trigger ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_TDI~        ; 2.5 V Schmitt Trigger ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_CONFIG_SEL~ ; 2.5 V                 ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_nCONFIG~    ; 2.5 V Schmitt Trigger ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_nSTATUS~    ; 2.5 V Schmitt Trigger ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_CONF_DONE~  ; 2.5 V Schmitt Trigger ; 2000 ps         ; 2000 ps         ;
++---------------------+-----------------------+-----------------+-----------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ;
++---------------------------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin                             ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------------------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LED_Pulse                       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; LED_Div                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.26e-09 V                   ; 2.4 V               ; -0.0783 V           ; 0.157 V                              ; 0.167 V                              ; 4.55e-10 s                  ; 4.33e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.26e-09 V                  ; 2.4 V              ; -0.0783 V          ; 0.157 V                             ; 0.167 V                             ; 4.55e-10 s                 ; 4.33e-10 s                 ; No                        ; Yes                       ;
+; iniciar_vedacao_debug           ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; LEDR[0]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; LEDR[1]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; LEDR[2]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; LEDR[3]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; LEDR[4]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; LEDR[5]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; LEDR[6]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; LEDR[7]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; LEDR[8]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; LEDR[9]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[0] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[1] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[2] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[3] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[4] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[5] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[6] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[0]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[1]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[2]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[3]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[4]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[5]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[6]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[0]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[1]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[2]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[3]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[4]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[5]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0871 V           ; 0.291 V                              ; 0.138 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0871 V          ; 0.291 V                             ; 0.138 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[6]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 8.25e-09 V                   ; 2.41 V              ; -0.0859 V           ; 0.289 V                              ; 0.136 V                              ; 3.15e-10 s                  ; 4.16e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 8.25e-09 V                  ; 2.41 V             ; -0.0859 V          ; 0.289 V                             ; 0.136 V                             ; 3.15e-10 s                 ; 4.16e-10 s                 ; No                        ; Yes                       ;
+; ~ALTERA_TDO~                    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.39e-08 V                   ; 2.39 V              ; -0.0409 V           ; 0.21 V                               ; 0.121 V                              ; 4.7e-10 s                   ; 5.93e-10 s                  ; No                         ; Yes                        ; 2.32 V                      ; 1.39e-08 V                  ; 2.39 V             ; -0.0409 V          ; 0.21 V                              ; 0.121 V                             ; 4.7e-10 s                  ; 5.93e-10 s                 ; No                        ; Yes                       ;
++---------------------------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ;
++---------------------------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin                             ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------------------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LED_Pulse                       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; LED_Div                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0459 V           ; 0.201 V                              ; 0.093 V                              ; 4.9e-10 s                   ; 5.83e-10 s                  ; Yes                        ; No                         ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0459 V          ; 0.201 V                             ; 0.093 V                             ; 4.9e-10 s                  ; 5.83e-10 s                 ; Yes                       ; No                        ;
+; iniciar_vedacao_debug           ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; LEDR[0]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; LEDR[1]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; LEDR[2]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; LEDR[3]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; LEDR[4]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; LEDR[5]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; LEDR[6]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; LEDR[7]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; LEDR[8]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; LEDR[9]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; segments_dispensador_unidade[0] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; segments_dispensador_unidade[1] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; segments_dispensador_unidade[2] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; segments_dispensador_unidade[3] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; segments_dispensador_unidade[4] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; segments_dispensador_unidade[5] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; segments_dispensador_unidade[6] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; segments_dispensador_dezena[0]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; segments_dispensador_dezena[1]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; segments_dispensador_dezena[2]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; segments_dispensador_dezena[3]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; segments_dispensador_dezena[4]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; segments_dispensador_dezena[5]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; segments_dispensador_dezena[6]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; segments_duzias_unidade[0]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; segments_duzias_unidade[1]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; segments_duzias_unidade[2]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; segments_duzias_unidade[3]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; segments_duzias_unidade[4]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; segments_duzias_unidade[5]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.0508 V           ; 0.153 V                              ; 0.187 V                              ; 4.63e-10 s                  ; 4.49e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.0508 V          ; 0.153 V                             ; 0.187 V                             ; 4.63e-10 s                 ; 4.49e-10 s                 ; Yes                       ; Yes                       ;
+; segments_duzias_unidade[6]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.16e-06 V                   ; 2.37 V              ; -0.049 V            ; 0.154 V                              ; 0.186 V                              ; 4.63e-10 s                  ; 4.5e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 1.16e-06 V                  ; 2.37 V             ; -0.049 V           ; 0.154 V                             ; 0.186 V                             ; 4.63e-10 s                 ; 4.5e-10 s                  ; Yes                       ; Yes                       ;
+; ~ALTERA_TDO~                    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.97e-06 V                   ; 2.36 V              ; -0.0173 V           ; 0.144 V                              ; 0.094 V                              ; 6.44e-10 s                  ; 7.2e-10 s                   ; No                         ; Yes                        ; 2.32 V                      ; 1.97e-06 V                  ; 2.36 V             ; -0.0173 V          ; 0.144 V                             ; 0.094 V                             ; 6.44e-10 s                 ; 7.2e-10 s                  ; No                        ; Yes                       ;
++---------------------------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ;
++---------------------------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin                             ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------------------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LED_Pulse                       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; LED_Div                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.77 V              ; -0.0485 V           ; 0.289 V                              ; 0.058 V                              ; 2.81e-10 s                  ; 3.04e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.77 V             ; -0.0485 V          ; 0.289 V                             ; 0.058 V                             ; 2.81e-10 s                 ; 3.04e-10 s                 ; No                        ; Yes                       ;
+; iniciar_vedacao_debug           ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; LEDR[0]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; LEDR[1]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; LEDR[2]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; LEDR[3]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; LEDR[4]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; LEDR[5]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; LEDR[6]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; LEDR[7]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; LEDR[8]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; LEDR[9]                         ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[0] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[1] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[2] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[3] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[4] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[5] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_unidade[6] ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[0]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[1]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[2]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[3]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[4]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[5]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_dispensador_dezena[6]  ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[0]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[1]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[2]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[3]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[4]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[5]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.94e-08 V                   ; 2.78 V              ; -0.0444 V           ; 0.25 V                               ; 0.107 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.94e-08 V                  ; 2.78 V             ; -0.0444 V          ; 0.25 V                              ; 0.107 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; segments_duzias_unidade[6]      ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 9.95e-08 V                   ; 2.78 V              ; -0.0452 V           ; 0.248 V                              ; 0.108 V                              ; 2.67e-10 s                  ; 2.75e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 9.95e-08 V                  ; 2.78 V             ; -0.0452 V          ; 0.248 V                             ; 0.108 V                             ; 2.67e-10 s                 ; 2.75e-10 s                 ; No                        ; Yes                       ;
+; ~ALTERA_TDO~                    ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 1.68e-07 V                   ; 2.73 V              ; -0.0395 V           ; 0.361 V                              ; 0.109 V                              ; 3.1e-10 s                   ; 4.41e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 1.68e-07 V                  ; 2.73 V             ; -0.0395 V          ; 0.361 V                             ; 0.109 V                             ; 3.1e-10 s                  ; 4.41e-10 s                 ; No                        ; Yes                       ;
++---------------------------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------+
+; Setup Transfers                                                                                                                 ;
++------------------------------------------+------------------------------------------+----------+----------+----------+----------+
+; From Clock                               ; To Clock                                 ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------------------------------------+------------------------------------------+----------+----------+----------+----------+
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; CLOCK_50                                 ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; DivisorFreq:div|DFF_simples_reset:ff10|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; DivisorFreq:div|DFF_simples_reset:ff11|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; DivisorFreq:div|DFF_simples_reset:ff12|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; DivisorFreq:div|DFF_simples_reset:ff13|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; DivisorFreq:div|DFF_simples_reset:ff14|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; DivisorFreq:div|DFF_simples_reset:ff15|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; DivisorFreq:div|DFF_simples_reset:ff16|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; DivisorFreq:div|DFF_simples_reset:ff17|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; DivisorFreq:div|DFF_simples_reset:ff18|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; DivisorFreq:div|DFF_simples_reset:ff19|Q ; 3711     ; 0        ; 0        ; 0        ;
++------------------------------------------+------------------------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++---------------------------------------------------------------------------------------------------------------------------------+
+; Hold Transfers                                                                                                                  ;
++------------------------------------------+------------------------------------------+----------+----------+----------+----------+
+; From Clock                               ; To Clock                                 ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------------------------------------+------------------------------------------+----------+----------+----------+----------+
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; CLOCK_50                                 ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; DivisorFreq:div|DFF_simples_reset:ff10|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; DivisorFreq:div|DFF_simples_reset:ff11|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; DivisorFreq:div|DFF_simples_reset:ff12|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; DivisorFreq:div|DFF_simples_reset:ff13|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; DivisorFreq:div|DFF_simples_reset:ff14|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; DivisorFreq:div|DFF_simples_reset:ff15|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; DivisorFreq:div|DFF_simples_reset:ff16|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; DivisorFreq:div|DFF_simples_reset:ff17|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; DivisorFreq:div|DFF_simples_reset:ff18|Q ; 1        ; 1        ; 0        ; 0        ;
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; DivisorFreq:div|DFF_simples_reset:ff19|Q ; 3711     ; 0        ; 0        ; 0        ;
++------------------------------------------+------------------------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++---------------------------------------------------------------------------------------------------------------------------------+
+; Recovery Transfers                                                                                                              ;
++------------------------------------------+------------------------------------------+----------+----------+----------+----------+
+; From Clock                               ; To Clock                                 ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------------------------------------+------------------------------------------+----------+----------+----------+----------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; DivisorFreq:div|DFF_simples_reset:ff19|Q ; 37       ; 0        ; 0        ; 0        ;
++------------------------------------------+------------------------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++---------------------------------------------------------------------------------------------------------------------------------+
+; Removal Transfers                                                                                                               ;
++------------------------------------------+------------------------------------------+----------+----------+----------+----------+
+; From Clock                               ; To Clock                                 ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------------------------------------+------------------------------------------+----------+----------+----------+----------+
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; DivisorFreq:div|DFF_simples_reset:ff19|Q ; 37       ; 0        ; 0        ; 0        ;
++------------------------------------------+------------------------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths Summary                    ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 6     ; 6    ;
+; Unconstrained Input Port Paths  ; 56    ; 56   ;
+; Unconstrained Output Ports      ; 33    ; 33   ;
+; Unconstrained Output Port Paths ; 123   ; 123  ;
++---------------------------------+-------+------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Clock Status Summary                                                                                     ;
++------------------------------------------+------------------------------------------+------+-------------+
+; Target                                   ; Clock                                    ; Type ; Status      ;
++------------------------------------------+------------------------------------------+------+-------------+
+; CLOCK_50                                 ; CLOCK_50                                 ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; DivisorFreq:div|DFF_simples_reset:ff0|Q  ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; DivisorFreq:div|DFF_simples_reset:ff1|Q  ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; DivisorFreq:div|DFF_simples_reset:ff2|Q  ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; DivisorFreq:div|DFF_simples_reset:ff3|Q  ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; DivisorFreq:div|DFF_simples_reset:ff4|Q  ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; DivisorFreq:div|DFF_simples_reset:ff5|Q  ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; DivisorFreq:div|DFF_simples_reset:ff6|Q  ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; DivisorFreq:div|DFF_simples_reset:ff7|Q  ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; DivisorFreq:div|DFF_simples_reset:ff8|Q  ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; DivisorFreq:div|DFF_simples_reset:ff9|Q  ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff10|Q ; DivisorFreq:div|DFF_simples_reset:ff10|Q ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff11|Q ; DivisorFreq:div|DFF_simples_reset:ff11|Q ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff12|Q ; DivisorFreq:div|DFF_simples_reset:ff12|Q ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff13|Q ; DivisorFreq:div|DFF_simples_reset:ff13|Q ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff14|Q ; DivisorFreq:div|DFF_simples_reset:ff14|Q ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff15|Q ; DivisorFreq:div|DFF_simples_reset:ff15|Q ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff16|Q ; DivisorFreq:div|DFF_simples_reset:ff16|Q ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff17|Q ; DivisorFreq:div|DFF_simples_reset:ff17|Q ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff18|Q ; DivisorFreq:div|DFF_simples_reset:ff18|Q ; Base ; Constrained ;
+; DivisorFreq:div|DFF_simples_reset:ff19|Q ; DivisorFreq:div|DFF_simples_reset:ff19|Q ; Base ; Constrained ;
++------------------------------------------+------------------------------------------+------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                              ;
++-----------------+--------------------------------------------------------------------------------------+
+; Input Port      ; Comment                                                                              ;
++-----------------+--------------------------------------------------------------------------------------+
+; adicionar_rolha ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; entrada         ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; reset           ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sensor_cq       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sensor_garrafa  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sensor_nivel    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-----------------+--------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                                              ;
++---------------------------------+---------------------------------------------------------------------------------------+
+; Output Port                     ; Comment                                                                               ;
++---------------------------------+---------------------------------------------------------------------------------------+
+; LEDR[0]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[1]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[2]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[3]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[4]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[5]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[6]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[7]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[8]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[9]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LED_Div                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LED_Pulse                       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iniciar_vedacao_debug           ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_dezena[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_dezena[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_dezena[3]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_dezena[4]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_dezena[5]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_dezena[6]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[0] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[1] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[2] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[3] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[4] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[5] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[6] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[0]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[1]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[2]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[3]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[4]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[5]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[6]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++---------------------------------+---------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------+
+; Unconstrained Input Ports                                                                              ;
++-----------------+--------------------------------------------------------------------------------------+
+; Input Port      ; Comment                                                                              ;
++-----------------+--------------------------------------------------------------------------------------+
+; adicionar_rolha ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; entrada         ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; reset           ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sensor_cq       ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sensor_garrafa  ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; sensor_nivel    ; No input delay, min/max delays, false-path exceptions, or max skew assignments found ;
++-----------------+--------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------+
+; Unconstrained Output Ports                                                                                              ;
++---------------------------------+---------------------------------------------------------------------------------------+
+; Output Port                     ; Comment                                                                               ;
++---------------------------------+---------------------------------------------------------------------------------------+
+; LEDR[0]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[1]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[2]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[3]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[4]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[5]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[6]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[7]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[8]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LEDR[9]                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LED_Div                         ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; LED_Pulse                       ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; iniciar_vedacao_debug           ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_dezena[0]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_dezena[2]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_dezena[3]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_dezena[4]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_dezena[5]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_dezena[6]  ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[0] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[1] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[2] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[3] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[4] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[5] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_dispensador_unidade[6] ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[0]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[1]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[2]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[3]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[4]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[5]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
+; segments_duzias_unidade[6]      ; No output delay, min/max delays, false-path exceptions, or max skew assignments found ;
++---------------------------------+---------------------------------------------------------------------------------------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+    Info: Processing started: Wed Dec 10 21:00:49 2025
+Info: Command: quartus_sta zeuz -c zeuz
+Info: qsta_default_script.tcl version: #1
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'zeuz.sdc'. A Synopsys Design Constraints File is required by the Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff19|Q DivisorFreq:div|DFF_simples_reset:ff19|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff18|Q DivisorFreq:div|DFF_simples_reset:ff18|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff17|Q DivisorFreq:div|DFF_simples_reset:ff17|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff16|Q DivisorFreq:div|DFF_simples_reset:ff16|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff15|Q DivisorFreq:div|DFF_simples_reset:ff15|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff14|Q DivisorFreq:div|DFF_simples_reset:ff14|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff13|Q DivisorFreq:div|DFF_simples_reset:ff13|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff12|Q DivisorFreq:div|DFF_simples_reset:ff12|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff11|Q DivisorFreq:div|DFF_simples_reset:ff11|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff10|Q DivisorFreq:div|DFF_simples_reset:ff10|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff9|Q DivisorFreq:div|DFF_simples_reset:ff9|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff8|Q DivisorFreq:div|DFF_simples_reset:ff8|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff7|Q DivisorFreq:div|DFF_simples_reset:ff7|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff6|Q DivisorFreq:div|DFF_simples_reset:ff6|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff5|Q DivisorFreq:div|DFF_simples_reset:ff5|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff4|Q DivisorFreq:div|DFF_simples_reset:ff4|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff3|Q DivisorFreq:div|DFF_simples_reset:ff3|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff2|Q DivisorFreq:div|DFF_simples_reset:ff2|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff1|Q DivisorFreq:div|DFF_simples_reset:ff1|Q
+    Info (332105): create_clock -period 1.000 -name DivisorFreq:div|DFF_simples_reset:ff0|Q DivisorFreq:div|DFF_simples_reset:ff0|Q
+    Info (332105): create_clock -period 1.000 -name CLOCK_50 CLOCK_50
+Info (332143): No user constrained clock uncertainty found in the design. Calling "derive_clock_uncertainty"
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1200mV 85C Model
+Info: Can't run Report Timing Closure Recommendations. The current device family is not supported.
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -4.236
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -4.236             -86.248 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+    Info (332119):    -0.753              -0.753 CLOCK_50 
+    Info (332119):    -0.634              -0.634 DivisorFreq:div|DFF_simples_reset:ff3|Q 
+    Info (332119):    -0.628              -0.628 DivisorFreq:div|DFF_simples_reset:ff8|Q 
+    Info (332119):    -0.627              -0.627 DivisorFreq:div|DFF_simples_reset:ff12|Q 
+    Info (332119):    -0.625              -0.625 DivisorFreq:div|DFF_simples_reset:ff16|Q 
+    Info (332119):    -0.603              -0.603 DivisorFreq:div|DFF_simples_reset:ff4|Q 
+    Info (332119):    -0.602              -0.602 DivisorFreq:div|DFF_simples_reset:ff6|Q 
+    Info (332119):    -0.601              -0.601 DivisorFreq:div|DFF_simples_reset:ff14|Q 
+    Info (332119):    -0.594              -0.594 DivisorFreq:div|DFF_simples_reset:ff2|Q 
+    Info (332119):    -0.521              -0.521 DivisorFreq:div|DFF_simples_reset:ff0|Q 
+    Info (332119):    -0.495              -0.495 DivisorFreq:div|DFF_simples_reset:ff13|Q 
+    Info (332119):    -0.495              -0.495 DivisorFreq:div|DFF_simples_reset:ff17|Q 
+    Info (332119):    -0.481              -0.481 DivisorFreq:div|DFF_simples_reset:ff11|Q 
+    Info (332119):    -0.472              -0.472 DivisorFreq:div|DFF_simples_reset:ff5|Q 
+    Info (332119):    -0.451              -0.451 DivisorFreq:div|DFF_simples_reset:ff10|Q 
+    Info (332119):    -0.451              -0.451 DivisorFreq:div|DFF_simples_reset:ff1|Q 
+    Info (332119):    -0.428              -0.428 DivisorFreq:div|DFF_simples_reset:ff9|Q 
+    Info (332119):    -0.363              -0.363 DivisorFreq:div|DFF_simples_reset:ff7|Q 
+    Info (332119):    -0.354              -0.354 DivisorFreq:div|DFF_simples_reset:ff18|Q 
+    Info (332119):    -0.299              -0.299 DivisorFreq:div|DFF_simples_reset:ff15|Q 
+Info (332146): Worst-case hold slack is 0.330
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.330               0.000 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+    Info (332119):     0.437               0.000 DivisorFreq:div|DFF_simples_reset:ff15|Q 
+    Info (332119):     0.450               0.000 DivisorFreq:div|DFF_simples_reset:ff9|Q 
+    Info (332119):     0.453               0.000 DivisorFreq:div|DFF_simples_reset:ff1|Q 
+    Info (332119):     0.477               0.000 DivisorFreq:div|DFF_simples_reset:ff7|Q 
+    Info (332119):     0.481               0.000 DivisorFreq:div|DFF_simples_reset:ff11|Q 
+    Info (332119):     0.498               0.000 DivisorFreq:div|DFF_simples_reset:ff13|Q 
+    Info (332119):     0.498               0.000 DivisorFreq:div|DFF_simples_reset:ff17|Q 
+    Info (332119):     0.499               0.000 DivisorFreq:div|DFF_simples_reset:ff18|Q 
+    Info (332119):     0.514               0.000 DivisorFreq:div|DFF_simples_reset:ff5|Q 
+    Info (332119):     0.527               0.000 DivisorFreq:div|DFF_simples_reset:ff10|Q 
+    Info (332119):     0.587               0.000 DivisorFreq:div|DFF_simples_reset:ff2|Q 
+    Info (332119):     0.597               0.000 DivisorFreq:div|DFF_simples_reset:ff14|Q 
+    Info (332119):     0.598               0.000 DivisorFreq:div|DFF_simples_reset:ff6|Q 
+    Info (332119):     0.599               0.000 DivisorFreq:div|DFF_simples_reset:ff4|Q 
+    Info (332119):     0.605               0.000 CLOCK_50 
+    Info (332119):     0.607               0.000 DivisorFreq:div|DFF_simples_reset:ff0|Q 
+    Info (332119):     0.628               0.000 DivisorFreq:div|DFF_simples_reset:ff16|Q 
+    Info (332119):     0.631               0.000 DivisorFreq:div|DFF_simples_reset:ff12|Q 
+    Info (332119):     0.632               0.000 DivisorFreq:div|DFF_simples_reset:ff8|Q 
+    Info (332119):     0.781               0.000 DivisorFreq:div|DFF_simples_reset:ff3|Q 
+Info (332146): Worst-case recovery slack is -1.188
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -1.188             -29.273 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+Info (332146): Worst-case removal slack is 1.024
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.024               0.000 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -3.000              -4.403 CLOCK_50 
+    Info (332119):    -1.403             -58.926 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff0|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff10|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff11|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff12|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff13|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff14|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff15|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff16|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff17|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff18|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff1|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff2|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff3|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff4|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff5|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff6|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff7|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff8|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff9|Q 
+Info (332114): Report Metastability: Found 1 synchronizer chains.
+    Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
+Info: Analyzing Slow 1200mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -3.788
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -3.788             -75.972 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+    Info (332119):    -0.574              -0.574 CLOCK_50 
+    Info (332119):    -0.542              -0.542 DivisorFreq:div|DFF_simples_reset:ff8|Q 
+    Info (332119):    -0.540              -0.540 DivisorFreq:div|DFF_simples_reset:ff12|Q 
+    Info (332119):    -0.538              -0.538 DivisorFreq:div|DFF_simples_reset:ff16|Q 
+    Info (332119):    -0.529              -0.529 DivisorFreq:div|DFF_simples_reset:ff3|Q 
+    Info (332119):    -0.516              -0.516 DivisorFreq:div|DFF_simples_reset:ff4|Q 
+    Info (332119):    -0.515              -0.515 DivisorFreq:div|DFF_simples_reset:ff6|Q 
+    Info (332119):    -0.514              -0.514 DivisorFreq:div|DFF_simples_reset:ff14|Q 
+    Info (332119):    -0.507              -0.507 DivisorFreq:div|DFF_simples_reset:ff2|Q 
+    Info (332119):    -0.434              -0.434 DivisorFreq:div|DFF_simples_reset:ff0|Q 
+    Info (332119):    -0.409              -0.409 DivisorFreq:div|DFF_simples_reset:ff13|Q 
+    Info (332119):    -0.409              -0.409 DivisorFreq:div|DFF_simples_reset:ff17|Q 
+    Info (332119):    -0.396              -0.396 DivisorFreq:div|DFF_simples_reset:ff11|Q 
+    Info (332119):    -0.386              -0.386 DivisorFreq:div|DFF_simples_reset:ff5|Q 
+    Info (332119):    -0.378              -0.378 DivisorFreq:div|DFF_simples_reset:ff10|Q 
+    Info (332119):    -0.374              -0.374 DivisorFreq:div|DFF_simples_reset:ff1|Q 
+    Info (332119):    -0.347              -0.347 DivisorFreq:div|DFF_simples_reset:ff9|Q 
+    Info (332119):    -0.288              -0.288 DivisorFreq:div|DFF_simples_reset:ff18|Q 
+    Info (332119):    -0.268              -0.268 DivisorFreq:div|DFF_simples_reset:ff7|Q 
+    Info (332119):    -0.220              -0.220 DivisorFreq:div|DFF_simples_reset:ff15|Q 
+Info (332146): Worst-case hold slack is 0.295
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.295               0.000 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+    Info (332119):     0.390               0.000 DivisorFreq:div|DFF_simples_reset:ff15|Q 
+    Info (332119):     0.395               0.000 DivisorFreq:div|DFF_simples_reset:ff9|Q 
+    Info (332119):     0.413               0.000 DivisorFreq:div|DFF_simples_reset:ff1|Q 
+    Info (332119):     0.421               0.000 DivisorFreq:div|DFF_simples_reset:ff7|Q 
+    Info (332119):     0.434               0.000 DivisorFreq:div|DFF_simples_reset:ff5|Q 
+    Info (332119):     0.436               0.000 DivisorFreq:div|DFF_simples_reset:ff11|Q 
+    Info (332119):     0.445               0.000 DivisorFreq:div|DFF_simples_reset:ff13|Q 
+    Info (332119):     0.445               0.000 DivisorFreq:div|DFF_simples_reset:ff17|Q 
+    Info (332119):     0.453               0.000 DivisorFreq:div|DFF_simples_reset:ff18|Q 
+    Info (332119):     0.469               0.000 CLOCK_50 
+    Info (332119):     0.474               0.000 DivisorFreq:div|DFF_simples_reset:ff10|Q 
+    Info (332119):     0.531               0.000 DivisorFreq:div|DFF_simples_reset:ff2|Q 
+    Info (332119):     0.543               0.000 DivisorFreq:div|DFF_simples_reset:ff14|Q 
+    Info (332119):     0.545               0.000 DivisorFreq:div|DFF_simples_reset:ff6|Q 
+    Info (332119):     0.546               0.000 DivisorFreq:div|DFF_simples_reset:ff4|Q 
+    Info (332119):     0.550               0.000 DivisorFreq:div|DFF_simples_reset:ff0|Q 
+    Info (332119):     0.576               0.000 DivisorFreq:div|DFF_simples_reset:ff16|Q 
+    Info (332119):     0.579               0.000 DivisorFreq:div|DFF_simples_reset:ff12|Q 
+    Info (332119):     0.581               0.000 DivisorFreq:div|DFF_simples_reset:ff8|Q 
+    Info (332119):     0.700               0.000 DivisorFreq:div|DFF_simples_reset:ff3|Q 
+Info (332146): Worst-case recovery slack is -1.024
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -1.024             -24.309 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+Info (332146): Worst-case removal slack is 0.930
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.930               0.000 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -3.000              -4.403 CLOCK_50 
+    Info (332119):    -1.403             -58.926 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff0|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff10|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff11|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff12|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff13|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff14|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff15|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff16|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff17|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff18|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff1|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff2|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff3|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff4|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff5|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff6|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff7|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff8|Q 
+    Info (332119):    -1.403              -1.403 DivisorFreq:div|DFF_simples_reset:ff9|Q 
+Info (332114): Report Metastability: Found 1 synchronizer chains.
+    Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
+Info: Analyzing Fast 1200mV 0C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -1.166
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -1.166             -18.183 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+    Info (332119):    -0.154              -0.154 CLOCK_50 
+    Info (332119):     0.073               0.000 DivisorFreq:div|DFF_simples_reset:ff8|Q 
+    Info (332119):     0.074               0.000 DivisorFreq:div|DFF_simples_reset:ff12|Q 
+    Info (332119):     0.077               0.000 DivisorFreq:div|DFF_simples_reset:ff16|Q 
+    Info (332119):     0.079               0.000 DivisorFreq:div|DFF_simples_reset:ff3|Q 
+    Info (332119):     0.085               0.000 DivisorFreq:div|DFF_simples_reset:ff14|Q 
+    Info (332119):     0.086               0.000 DivisorFreq:div|DFF_simples_reset:ff4|Q 
+    Info (332119):     0.086               0.000 DivisorFreq:div|DFF_simples_reset:ff6|Q 
+    Info (332119):     0.090               0.000 DivisorFreq:div|DFF_simples_reset:ff2|Q 
+    Info (332119):     0.107               0.000 DivisorFreq:div|DFF_simples_reset:ff0|Q 
+    Info (332119):     0.127               0.000 DivisorFreq:div|DFF_simples_reset:ff13|Q 
+    Info (332119):     0.127               0.000 DivisorFreq:div|DFF_simples_reset:ff17|Q 
+    Info (332119):     0.131               0.000 DivisorFreq:div|DFF_simples_reset:ff11|Q 
+    Info (332119):     0.145               0.000 DivisorFreq:div|DFF_simples_reset:ff1|Q 
+    Info (332119):     0.154               0.000 DivisorFreq:div|DFF_simples_reset:ff9|Q 
+    Info (332119):     0.156               0.000 DivisorFreq:div|DFF_simples_reset:ff5|Q 
+    Info (332119):     0.159               0.000 DivisorFreq:div|DFF_simples_reset:ff10|Q 
+    Info (332119):     0.184               0.000 DivisorFreq:div|DFF_simples_reset:ff18|Q 
+    Info (332119):     0.185               0.000 DivisorFreq:div|DFF_simples_reset:ff7|Q 
+    Info (332119):     0.203               0.000 DivisorFreq:div|DFF_simples_reset:ff15|Q 
+Info (332146): Worst-case hold slack is 0.145
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.145               0.000 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+    Info (332119):     0.154               0.000 DivisorFreq:div|DFF_simples_reset:ff1|Q 
+    Info (332119):     0.155               0.000 DivisorFreq:div|DFF_simples_reset:ff15|Q 
+    Info (332119):     0.165               0.000 DivisorFreq:div|DFF_simples_reset:ff18|Q 
+    Info (332119):     0.169               0.000 DivisorFreq:div|DFF_simples_reset:ff7|Q 
+    Info (332119):     0.171               0.000 DivisorFreq:div|DFF_simples_reset:ff11|Q 
+    Info (332119):     0.171               0.000 DivisorFreq:div|DFF_simples_reset:ff9|Q 
+    Info (332119):     0.174               0.000 DivisorFreq:div|DFF_simples_reset:ff13|Q 
+    Info (332119):     0.174               0.000 DivisorFreq:div|DFF_simples_reset:ff17|Q 
+    Info (332119):     0.178               0.000 DivisorFreq:div|DFF_simples_reset:ff5|Q 
+    Info (332119):     0.184               0.000 DivisorFreq:div|DFF_simples_reset:ff10|Q 
+    Info (332119):     0.206               0.000 DivisorFreq:div|DFF_simples_reset:ff2|Q 
+    Info (332119):     0.213               0.000 DivisorFreq:div|DFF_simples_reset:ff14|Q 
+    Info (332119):     0.213               0.000 DivisorFreq:div|DFF_simples_reset:ff4|Q 
+    Info (332119):     0.213               0.000 DivisorFreq:div|DFF_simples_reset:ff6|Q 
+    Info (332119):     0.218               0.000 DivisorFreq:div|DFF_simples_reset:ff0|Q 
+    Info (332119):     0.223               0.000 DivisorFreq:div|DFF_simples_reset:ff16|Q 
+    Info (332119):     0.226               0.000 DivisorFreq:div|DFF_simples_reset:ff8|Q 
+    Info (332119):     0.227               0.000 DivisorFreq:div|DFF_simples_reset:ff12|Q 
+    Info (332119):     0.286               0.000 DivisorFreq:div|DFF_simples_reset:ff3|Q 
+    Info (332119):     0.363               0.000 CLOCK_50 
+Info (332146): Worst-case recovery slack is 0.046
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.046               0.000 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+Info (332146): Worst-case removal slack is 0.462
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.462               0.000 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    -3.000              -4.056 CLOCK_50 
+    Info (332119):    -1.000             -42.000 DivisorFreq:div|DFF_simples_reset:ff19|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff0|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff10|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff11|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff12|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff13|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff14|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff15|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff16|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff17|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff18|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff1|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff2|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff3|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff4|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff5|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff6|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff7|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff8|Q 
+    Info (332119):    -1.000              -1.000 DivisorFreq:div|DFF_simples_reset:ff9|Q 
+Info (332114): Report Metastability: Found 1 synchronizer chains.
+    Info (332114): Design MTBF is not calculated because the design doesn't meet its timing requirements.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 5 warnings
+    Info: Peak virtual memory: 4936 megabytes
+    Info: Processing ended: Wed Dec 10 21:00:51 2025
+    Info: Elapsed time: 00:00:02
+    Info: Total CPU time (on all processors): 00:00:01
+
+
